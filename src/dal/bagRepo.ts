@@ -99,8 +99,8 @@ export const bagRepo = {
 
   async getActive() {
     const db = await getDb();
-    const activeBags = await db.getAllFromIndex("bags", "active", 1);
-    return activeBags.find((bag) => !bag.archived);
+    const allBags = await db.getAll("bags");
+    return allBags.find((bag) => bag.active && !bag.archived);
   },
 
   async setActive(bagId: string) {

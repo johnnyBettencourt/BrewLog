@@ -1,4 +1,4 @@
-import { openDB } from "idb";
+import { deleteDB, openDB } from "idb";
 import { runMigrations } from "./migrations";
 import { DB_NAME, DB_VERSION, type BrewLogSchema } from "./schema";
 
@@ -14,4 +14,14 @@ export const getDb = () => {
   }
 
   return dbPromise;
+};
+
+export const resetDbForTests = async () => {
+  if (dbPromise) {
+    const db = await dbPromise;
+    db.close();
+    dbPromise = null;
+  }
+
+  await deleteDB(DB_NAME);
 };
