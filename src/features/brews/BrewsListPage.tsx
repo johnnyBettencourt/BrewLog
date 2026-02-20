@@ -106,7 +106,7 @@ export const BrewsListPage = () => {
             <Link
               key={brew.id}
               to={`/brews/${brew.id}`}
-              className="block rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-3 shadow-sm transition hover:-translate-y-0.5"
+              className="interactive-card block rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-3 shadow-sm"
             >
               <div className="flex items-center justify-between">
                 <p className="font-semibold capitalize text-[var(--ink)]">{brew.drinkType || "espresso"}</p>

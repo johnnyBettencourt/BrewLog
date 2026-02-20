@@ -47,8 +47,8 @@ export const AppLayout = () => {
               <Link
                 key={item.to}
                 to={item.to}
-                className={`relative z-10 m-0.5 flex min-h-12 items-center justify-center rounded-xl text-xs font-semibold tracking-wide transition ${
-                  active ? "text-white" : "text-[var(--muted)] hover:bg-[var(--panel-muted)]"
+                className={`relative z-10 m-0.5 flex min-h-12 items-center justify-center rounded-xl text-xs font-semibold tracking-wide transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] ${
+                  active ? "text-white" : "text-[var(--muted)] hover:bg-[var(--panel-muted)] hover:text-[var(--ink)]"
                 }`}
               >
                 {item.label}

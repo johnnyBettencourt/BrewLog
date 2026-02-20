@@ -9,6 +9,7 @@
   --ink: #f4eee8;
   --muted: #c5b7aa;
   --line: #332a25;
+  --line-strong: #4a3c34;
   --brand: #8c6a53;
   --brand-strong: #755741;
   font-family: "Fraunces", "Avenir Next", "Segoe UI", serif;
@@ -60,4 +61,19 @@ button {
 
 .animate-page-in {
   animation: page-in 280ms ease-out;
+}
+
+.interactive-card {
+  transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
+}
+
+.interactive-card:hover {
+  border-color: var(--line-strong);
+  background: var(--panel-muted);
+  transform: translateY(-1px);
+}
+
+.interactive-card:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
 }
