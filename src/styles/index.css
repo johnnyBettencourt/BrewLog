@@ -1,11 +1,20 @@
 @import "tailwindcss";
 
 :root {
-  font-family: "Manrope", "Avenir Next", "Segoe UI", sans-serif;
+  --bg-top: #f5f0e7;
+  --bg-mid: #efe7d9;
+  --bg-bottom: #e5dece;
+  --panel: #fffdf9;
+  --ink: #1f1a16;
+  --muted: #6f655a;
+  --line: #d5c8b4;
+  --brand: #6b3f1f;
+  --brand-strong: #553117;
+  font-family: "Fraunces", "Avenir Next", "Segoe UI", serif;
   line-height: 1.4;
   font-weight: 400;
-  color: #0f172a;
-  background: linear-gradient(180deg, #f7fafc 0%, #eef2f7 100%);
+  color: var(--ink);
+  background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 50%, var(--bg-bottom) 100%);
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -19,10 +28,20 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  background: radial-gradient(circle at top, #ffffff 0%, #f1f5f9 45%, #e2e8f0 100%);
+  background:
+    radial-gradient(circle at 15% 10%, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0) 35%),
+    radial-gradient(circle at 85% 0%, rgba(255, 244, 214, 0.7) 0%, rgba(255, 244, 214, 0) 30%),
+    linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 50%, var(--bg-bottom) 100%);
 }
 
 a {
   color: inherit;
   text-decoration: none;
+}
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
 }

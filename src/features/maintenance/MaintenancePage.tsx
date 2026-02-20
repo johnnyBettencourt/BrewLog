@@ -40,9 +40,9 @@ export const MaintenancePage = () => {
 
   return (
     <section className="space-y-4">
-      <h1 className="text-xl font-semibold text-slate-900">Maintenance</h1>
+      <h1 className="text-2xl font-bold tracking-tight text-[var(--ink)]">Maintenance</h1>
 
-      <div className="space-y-3 rounded-xl border border-slate-200 p-3">
+      <div className="space-y-3 rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-3 shadow-sm">
         <div className="grid grid-cols-2 gap-3">
           <div>
             <FieldLabel>Tool</FieldLabel>
@@ -70,13 +70,13 @@ export const MaintenancePage = () => {
         {tasks.map((task) => {
           const status = maintenanceStatus(task.nextDueAt);
           return (
-            <div key={task.id} className="rounded-xl border border-slate-200 p-3">
+            <div key={task.id} className="rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-3 shadow-sm">
               <div className="flex items-center justify-between gap-3">
-                <p className="font-medium text-slate-900">{task.toolName}: {task.taskName}</p>
+                <p className="font-semibold text-[var(--ink)]">{task.toolName}: {task.taskName}</p>
                 <span className={`rounded-full px-2 py-1 text-xs ${statusColors[status]}`}>{status.replace("_", " ")}</span>
               </div>
-              <p className="mt-1 text-sm text-slate-600">Every {task.intervalDays} days</p>
-              <p className="text-sm text-slate-600">Due {distanceFromNow(task.nextDueAt)}</p>
+              <p className="mt-1 text-sm text-[var(--muted)]">Every {task.intervalDays} days</p>
+              <p className="text-sm text-[var(--muted)]">Due {distanceFromNow(task.nextDueAt)}</p>
               <div className="mt-2 flex gap-2">
                 <SecondaryButton onClick={() => void maintenanceRepo.markComplete(task.id).then(load)}>Mark complete</SecondaryButton>
                 <SecondaryButton className="border-red-300 text-red-700" onClick={() => void maintenanceRepo.delete(task.id).then(load)}>

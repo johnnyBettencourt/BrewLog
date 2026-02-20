@@ -56,12 +56,12 @@ export const CoffeesPage = () => {
 
   return (
     <section className="space-y-4">
-      <h1 className="text-xl font-semibold text-slate-900">Coffees & Bags</h1>
+      <h1 className="text-2xl font-bold tracking-tight text-[var(--ink)]">Coffees & Bags</h1>
 
       <CoffeeForm {...form} onChange={(patch) => setForm((current) => ({ ...current, ...patch }))} onSubmit={addCoffee} />
 
-      <div className="space-y-3 rounded-xl border border-slate-200 p-3">
-        <h2 className="text-base font-semibold text-slate-800">Basket Library</h2>
+      <div className="space-y-3 rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-3 shadow-sm">
+        <h2 className="text-base font-semibold text-[var(--ink)]">Basket Library</h2>
         <div className="grid grid-cols-2 gap-3">
           <div>
             <FieldLabel>Name</FieldLabel>
@@ -86,9 +86,9 @@ export const CoffeesPage = () => {
 
         <div className="space-y-2">
           {baskets.map((basket) => (
-            <div key={basket.id} className="rounded-lg border border-slate-200 p-2">
+            <div key={basket.id} className="rounded-xl border border-[var(--line)] bg-amber-50/40 p-2">
               <div className="flex items-center justify-between">
-                <p className="text-sm font-medium text-slate-900">
+                <p className="text-sm font-semibold text-[var(--ink)]">
                   {basket.name} {basket.sizeGrams ? `(${basket.sizeGrams}g)` : ""}
                 </p>
                 {basket.archived ? (
@@ -107,12 +107,16 @@ export const CoffeesPage = () => {
       ) : (
         <div className="space-y-2">
           {coffees.map((coffee) => (
-            <Link key={coffee.id} to={`/coffees/${coffee.id}`} className="block rounded-xl border border-slate-200 p-3">
+            <Link
+              key={coffee.id}
+              to={`/coffees/${coffee.id}`}
+              className="block rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-3 shadow-sm transition hover:-translate-y-0.5"
+            >
               <div className="flex items-center justify-between">
-                <p className="font-medium text-slate-900">{coffee.roaster} - {coffee.name}</p>
+                <p className="font-semibold text-[var(--ink)]">{coffee.roaster} - {coffee.name}</p>
                 {coffee.archived ? <span className="rounded-full bg-slate-200 px-2 py-1 text-xs text-slate-600">Archived</span> : null}
               </div>
-              <p className="mt-1 text-sm text-slate-600">{coffee.origin || "Unknown origin"}</p>
+              <p className="mt-1 text-sm text-[var(--muted)]">{coffee.origin || "Unknown origin"}</p>
             </Link>
           ))}
         </div>

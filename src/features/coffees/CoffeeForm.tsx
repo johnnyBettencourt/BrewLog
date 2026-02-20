@@ -12,8 +12,8 @@ interface CoffeeFormProps {
 }
 
 export const CoffeeForm = ({ roaster, name, origin, process, notes, onChange, onSubmit }: CoffeeFormProps) => (
-  <div className="space-y-3 rounded-xl border border-slate-200 p-3">
-    <h2 className="text-base font-semibold text-slate-800">Add Coffee</h2>
+  <div className="space-y-3 rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-3 shadow-sm">
+    <h2 className="text-base font-semibold text-[var(--ink)]">Add Coffee</h2>
     <div>
       <FieldLabel>Roaster</FieldLabel>
       <TextInput value={roaster} onChange={(event) => onChange({ roaster: event.target.value })} />

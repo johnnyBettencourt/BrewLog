@@ -12,8 +12,8 @@ interface BagFormProps {
 }
 
 export const BagForm = ({ label, roastDate, openDate, notes, active, onChange, onSubmit }: BagFormProps) => (
-  <div className="space-y-3 rounded-xl border border-slate-200 p-3">
-    <h2 className="text-base font-semibold text-slate-800">Add Bag</h2>
+  <div className="space-y-3 rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-3 shadow-sm">
+    <h2 className="text-base font-semibold text-[var(--ink)]">Add Bag</h2>
     <div>
       <FieldLabel>Label</FieldLabel>
       <TextInput value={label} onChange={(event) => onChange({ label: event.target.value })} />
@@ -29,7 +29,7 @@ export const BagForm = ({ label, roastDate, openDate, notes, active, onChange, o
       </div>
     </div>
     <div>
-      <label className="flex min-h-11 items-center gap-2 text-sm text-slate-700">
+      <label className="flex min-h-12 items-center gap-2 text-sm font-medium text-[var(--muted)]">
         <input type="checkbox" checked={active} onChange={(event) => onChange({ active: event.target.checked })} />
         Set as active bag
       </label>

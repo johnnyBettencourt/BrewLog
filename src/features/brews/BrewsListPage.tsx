@@ -45,24 +45,24 @@ export const BrewsListPage = () => {
 
   return (
     <section className="space-y-4">
-      <h1 className="text-xl font-semibold text-slate-900">Brews</h1>
+      <h1 className="text-2xl font-bold tracking-tight text-[var(--ink)]">Brews</h1>
 
-      <div className="grid grid-cols-3 gap-2 rounded-xl bg-slate-100 p-3 text-center text-sm">
-        <div>
-          <p className="text-slate-500">Total</p>
-          <p className="font-semibold">{stats.total}</p>
+      <div className="grid grid-cols-3 gap-2 rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-3 text-center text-sm shadow-sm">
+        <div className="rounded-xl bg-amber-50/60 p-2">
+          <p className="text-[var(--muted)]">Total</p>
+          <p className="font-semibold text-[var(--ink)]">{stats.total}</p>
         </div>
-        <div>
-          <p className="text-slate-500">Avg Rating</p>
-          <p className="font-semibold">{stats.averageRating}</p>
+        <div className="rounded-xl bg-amber-50/60 p-2">
+          <p className="text-[var(--muted)]">Avg Rating</p>
+          <p className="font-semibold text-[var(--ink)]">{stats.averageRating}</p>
         </div>
-        <div>
-          <p className="text-slate-500">Last Brew</p>
-          <p className="font-semibold text-xs">{stats.lastBrewDate ? new Date(stats.lastBrewDate).toLocaleDateString() : "-"}</p>
+        <div className="rounded-xl bg-amber-50/60 p-2">
+          <p className="text-[var(--muted)]">Last Brew</p>
+          <p className="font-semibold text-xs text-[var(--ink)]">{stats.lastBrewDate ? new Date(stats.lastBrewDate).toLocaleDateString() : "-"}</p>
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-3 rounded-xl border border-slate-200 p-3">
+      <div className="grid grid-cols-2 gap-3 rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-3 shadow-sm">
         <div>
           <FieldLabel>Bag</FieldLabel>
           <SelectInput value={bagId} onChange={(event) => setBagId(event.target.value)}>
@@ -100,12 +100,16 @@ export const BrewsListPage = () => {
       ) : (
         <div className="space-y-2">
           {filtered.map((brew) => (
-            <Link key={brew.id} to={`/brews/${brew.id}`} className="block rounded-xl border border-slate-200 p-3">
+            <Link
+              key={brew.id}
+              to={`/brews/${brew.id}`}
+              className="block rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-3 shadow-sm transition hover:-translate-y-0.5"
+            >
               <div className="flex items-center justify-between">
-                <p className="font-medium text-slate-900">{brew.drinkType || "espresso"}</p>
-                <p className="text-xs text-slate-500">{datetimeLocalValue(brew.createdAt).replace("T", " ")}</p>
+                <p className="font-semibold capitalize text-[var(--ink)]">{brew.drinkType || "espresso"}</p>
+                <p className="text-xs text-[var(--muted)]">{datetimeLocalValue(brew.createdAt).replace("T", " ")}</p>
               </div>
-              <p className="mt-1 text-sm text-slate-600">
+              <p className="mt-1 text-sm text-[var(--muted)]">
                 {brew.doseGrams ?? "-"}g in / {brew.yieldGrams ?? "-"}g out ({brew.ratio ? `1:${brew.ratio}` : "-"})
               </p>
             </Link>

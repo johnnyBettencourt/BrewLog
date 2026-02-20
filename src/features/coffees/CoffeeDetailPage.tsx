@@ -58,9 +58,9 @@ export const CoffeeDetailPage = () => {
 
   return (
     <section className="space-y-4">
-      <div>
-        <h1 className="text-xl font-semibold text-slate-900">{coffee.roaster} - {coffee.name}</h1>
-        <p className="text-sm text-slate-600">{coffee.origin || ""} {coffee.process ? `(${coffee.process})` : ""}</p>
+      <div className="rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-3 shadow-sm">
+        <h1 className="text-2xl font-bold tracking-tight text-[var(--ink)]">{coffee.roaster} - {coffee.name}</h1>
+        <p className="text-sm text-[var(--muted)]">{coffee.origin || ""} {coffee.process ? `(${coffee.process})` : ""}</p>
       </div>
 
       <BagForm {...form} onChange={(patch) => setForm((current) => ({ ...current, ...patch }))} onSubmit={addBag} />
@@ -69,12 +69,12 @@ export const CoffeeDetailPage = () => {
 
       <div className="space-y-2">
         {bags.map((bag) => (
-          <div key={bag.id} className="rounded-xl border border-slate-200 p-3">
+          <div key={bag.id} className="rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-3 shadow-sm">
             <div className="flex items-center justify-between">
-              <p className="font-medium text-slate-900">{bag.label || bag.id}</p>
+              <p className="font-semibold text-[var(--ink)]">{bag.label || bag.id}</p>
               {bag.active ? <span className="rounded-full bg-green-100 px-2 py-1 text-xs text-green-700">Active</span> : null}
             </div>
-            <p className="mt-1 text-sm text-slate-600">Roast: {bag.roastDate || "-"} | Opened: {bag.openDate || "-"}</p>
+            <p className="mt-1 text-sm text-[var(--muted)]">Roast: {bag.roastDate || "-"} | Opened: {bag.openDate || "-"}</p>
             <div className="mt-2 flex flex-wrap gap-2">
               {!bag.active ? (
                 <SecondaryButton onClick={() => void setActiveBag(bag.id).then(load)}>Set active</SecondaryButton>

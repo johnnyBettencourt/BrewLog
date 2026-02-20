@@ -47,8 +47,8 @@ export const BrewForm = ({ title, bags, baskets, value, onChange, onSubmit, erro
   const update = (patch: Partial<BrewFormState>) => onChange({ ...value, ...patch });
 
   return (
-    <section className="space-y-4">
-      <h1 className="text-xl font-semibold text-slate-900">{title}</h1>
+    <section className="space-y-4 rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-3 shadow-sm">
+      <h1 className="text-2xl font-bold tracking-tight text-[var(--ink)]">{title}</h1>
       {errors.length > 0 ? (
         <div className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">
           {errors.map((error) => (
@@ -96,7 +96,9 @@ export const BrewForm = ({ title, bags, baskets, value, onChange, onSubmit, erro
         </div>
       </div>
 
-      <div className="rounded-lg bg-slate-100 p-3 text-sm text-slate-700">Ratio: {ratio ? `1:${ratio}` : "Add dose and yield"}</div>
+      <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm font-medium text-amber-900">
+        Ratio: {ratio ? `1:${ratio}` : "Add dose and yield"}
+      </div>
 
       <div className="grid grid-cols-2 gap-3">
         <div>
@@ -166,14 +168,14 @@ export const BrewForm = ({ title, bags, baskets, value, onChange, onSubmit, erro
         </div>
       </div>
 
-      <div className="rounded-xl border border-slate-200 p-3">
-        <p className="mb-2 text-sm font-medium text-slate-700">Puck Prep Tools</p>
-        <div className="grid grid-cols-3 gap-2 text-sm text-slate-700">
-          <label className="flex min-h-11 items-center gap-2">
+      <div className="rounded-xl border border-[var(--line)] bg-amber-50/40 p-3">
+        <p className="mb-2 text-sm font-semibold text-[var(--muted)]">Puck Prep Tools</p>
+        <div className="grid grid-cols-3 gap-2 text-sm text-[var(--muted)]">
+          <label className="flex min-h-12 items-center gap-2">
             <input type="checkbox" checked={value.wdt} onChange={(event) => update({ wdt: event.target.checked })} />
             WDT
           </label>
-          <label className="flex min-h-11 items-center gap-2">
+          <label className="flex min-h-12 items-center gap-2">
             <input
               type="checkbox"
               checked={value.puckScreen}
@@ -181,7 +183,7 @@ export const BrewForm = ({ title, bags, baskets, value, onChange, onSubmit, erro
             />
             Puck Screen
           </label>
-          <label className="flex min-h-11 items-center gap-2">
+          <label className="flex min-h-12 items-center gap-2">
             <input
               type="checkbox"
               checked={value.distributor}

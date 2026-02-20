@@ -16,9 +16,9 @@ export const ExportPage = () => {
 
   return (
     <section className="space-y-4">
-      <h1 className="text-xl font-semibold text-slate-900">Export</h1>
-      <p className="text-sm text-slate-600">Download your local data anytime.</p>
-      <div className="space-y-2">
+      <h1 className="text-2xl font-bold tracking-tight text-[var(--ink)]">Export</h1>
+      <p className="text-sm text-[var(--muted)]">Download your local data anytime.</p>
+      <div className="space-y-2 rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-3 shadow-sm">
         <SecondaryButton className="w-full" onClick={() => void exportJson()}>
           Export JSON
         </SecondaryButton>
