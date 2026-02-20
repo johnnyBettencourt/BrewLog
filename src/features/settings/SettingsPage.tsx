@@ -12,7 +12,6 @@ const optionalFields: Array<{ key: BrewFieldKey; label: string; help: string }> 
   { key: "preinfusion", label: "Preinfusion time", help: "Capture puck saturation timing." },
   { key: "shotTimeMode", label: "Shot time mode", help: "Choose include/exclude preinfusion." },
   { key: "basket", label: "Basket fields", help: "Basket profile and optional note." },
-  { key: "grindSetting", label: "Grind setting", help: "Useful for dial-in context." },
   { key: "puckPrep", label: "Puck prep tools", help: "WDT, screen, distributor toggles." },
   { key: "temp", label: "Brew temp", help: "Optional machine tracking." },
   { key: "pressure", label: "Brew pressure", help: "Optional pressure tracking." },
@@ -45,12 +44,6 @@ export const SettingsPage = () => {
     });
   };
 
-  const updateShowAdvanced = (value: boolean) => {
-    const next = { ...settings, showAdvancedByDefault: value };
-    setSettings(next);
-    setBrewFormSettings(next);
-  };
-
   const addBasket = async () => {
     if (!basketForm.name.trim()) return;
     await basketRepo.create({
@@ -81,22 +74,9 @@ export const SettingsPage = () => {
           <p className="text-sm font-semibold text-[var(--ink)]">Brew Form Fields</p>
           <p className="text-xs text-[var(--muted)]">{visibleCount} optional fields enabled</p>
         </div>
-
-        <label className="mb-3 flex min-h-12 items-center justify-between rounded-xl border border-[var(--line)] bg-[var(--panel-muted)] px-3 py-2">
-          <span>
-            <p className="text-sm font-semibold text-[var(--ink)]">Show advanced section by default</p>
-            <p className="text-xs text-[var(--muted)]">If off, advanced fields stay collapsed.</p>
-          </span>
-          <button
-            type="button"
-            onClick={() => updateShowAdvanced(!settings.showAdvancedByDefault)}
-            className={`rounded-full px-3 py-1 text-xs font-semibold ${
-              settings.showAdvancedByDefault ? "bg-[var(--brand)] text-white" : "bg-[var(--line)] text-[var(--muted)]"
-            }`}
-          >
-            {settings.showAdvancedByDefault ? "On" : "Off"}
-          </button>
-        </label>
+        <p className="mb-3 rounded-xl border border-[var(--line)] bg-[var(--panel-muted)] px-3 py-2 text-xs text-[var(--muted)]">
+          Grind setting is always shown in the main form for quicker dial-in logging.
+        </p>
 
         <div className="space-y-2">
           {optionalFields.map((field) => {
