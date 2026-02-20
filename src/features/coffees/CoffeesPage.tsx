@@ -51,7 +51,7 @@ export const CoffeesPage = () => {
             >
               <div className="flex items-center justify-between">
                 <p className="font-semibold text-[var(--ink)]">{coffee.roaster} - {coffee.name}</p>
-                {coffee.archived ? <span className="rounded-full bg-slate-200 px-2 py-1 text-xs text-slate-600">Archived</span> : null}
+                {coffee.archived ? <span className="rounded-full bg-[var(--line)] px-2 py-1 text-xs text-[var(--muted)]">Archived</span> : null}
               </div>
               <p className="mt-1 text-sm text-[var(--muted)]">{coffee.origin || "Unknown origin"}</p>
             </Link>

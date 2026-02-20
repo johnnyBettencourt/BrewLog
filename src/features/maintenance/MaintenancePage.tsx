@@ -6,9 +6,9 @@ import { distanceFromNow, maintenanceStatus } from "../../lib/time";
 import type { MaintenanceTask } from "../../types/domain";
 
 const statusColors: Record<string, string> = {
-  ok: "bg-green-100 text-green-700",
-  due_soon: "bg-yellow-100 text-yellow-700",
-  overdue: "bg-red-100 text-red-700",
+  ok: "bg-emerald-900/40 text-emerald-200",
+  due_soon: "bg-amber-900/40 text-amber-200",
+  overdue: "bg-red-900/40 text-red-200",
 };
 
 export const MaintenancePage = () => {
@@ -79,7 +79,7 @@ export const MaintenancePage = () => {
               <p className="text-sm text-[var(--muted)]">Due {distanceFromNow(task.nextDueAt)}</p>
               <div className="mt-2 flex gap-2">
                 <SecondaryButton onClick={() => void maintenanceRepo.markComplete(task.id).then(load)}>Mark complete</SecondaryButton>
-                <SecondaryButton className="border-red-300 text-red-700" onClick={() => void maintenanceRepo.delete(task.id).then(load)}>
+                <SecondaryButton className="border-red-700 text-red-300" onClick={() => void maintenanceRepo.delete(task.id).then(load)}>
                   Delete
                 </SecondaryButton>
               </div>

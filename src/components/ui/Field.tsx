@@ -7,20 +7,20 @@ export const FieldLabel = ({ children }: { children: string }) => (
 export const TextInput = (props: InputHTMLAttributes<HTMLInputElement>) => (
   <input
     {...props}
-    className={`min-h-12 w-full rounded-xl border border-[var(--line)] bg-[var(--panel)] px-3 py-2 text-base text-[var(--ink)] outline-none transition focus:border-[var(--brand)] focus:ring-2 focus:ring-amber-200 ${props.className ?? ""}`.trim()}
+    className={`min-h-12 w-full rounded-xl border border-[var(--line)] bg-[var(--panel)] px-3 py-2 text-base text-[var(--ink)] outline-none transition focus:border-[var(--brand)] focus:ring-2 focus:ring-[rgba(140,106,83,0.35)] ${props.className ?? ""}`.trim()}
   />
 );
 
 export const SelectInput = (props: SelectHTMLAttributes<HTMLSelectElement>) => (
   <select
     {...props}
-    className={`min-h-12 w-full rounded-xl border border-[var(--line)] bg-[var(--panel)] px-3 py-2 text-base text-[var(--ink)] outline-none transition focus:border-[var(--brand)] focus:ring-2 focus:ring-amber-200 ${props.className ?? ""}`.trim()}
+    className={`min-h-12 w-full rounded-xl border border-[var(--line)] bg-[var(--panel)] px-3 py-2 text-base text-[var(--ink)] outline-none transition focus:border-[var(--brand)] focus:ring-2 focus:ring-[rgba(140,106,83,0.35)] ${props.className ?? ""}`.trim()}
   />
 );
 
 export const TextArea = (props: TextareaHTMLAttributes<HTMLTextAreaElement>) => (
   <textarea
     {...props}
-    className={`min-h-28 w-full rounded-xl border border-[var(--line)] bg-[var(--panel)] px-3 py-2 text-base text-[var(--ink)] outline-none transition focus:border-[var(--brand)] focus:ring-2 focus:ring-amber-200 ${props.className ?? ""}`.trim()}
+    className={`min-h-28 w-full rounded-xl border border-[var(--line)] bg-[var(--panel)] px-3 py-2 text-base text-[var(--ink)] outline-none transition focus:border-[var(--brand)] focus:ring-2 focus:ring-[rgba(140,106,83,0.35)] ${props.className ?? ""}`.trim()}
   />
 );

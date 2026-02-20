@@ -80,7 +80,7 @@ export const CoffeeDetailPage = () => {
   };
 
   if (!coffee) {
-    return <p className="text-sm text-slate-500">Coffee not found.</p>;
+    return <p className="text-sm text-[var(--muted)]">Coffee not found.</p>;
   }
 
   return (
@@ -92,7 +92,7 @@ export const CoffeeDetailPage = () => {
 
       <BagForm {...form} onChange={(patch) => setForm((current) => ({ ...current, ...patch }))} onSubmit={addBag} />
 
-      {error ? <p className="rounded-lg bg-red-50 p-2 text-sm text-red-700">{error}</p> : null}
+      {error ? <p className="rounded-lg border border-red-700/60 bg-red-950/30 p-2 text-sm text-red-200">{error}</p> : null}
 
       <div className="space-y-2">
         {bags.map((bag) => (
@@ -114,7 +114,7 @@ export const CoffeeDetailPage = () => {
               <>
                 <div className="flex items-center justify-between">
                   <p className="font-semibold text-[var(--ink)]">{bagDisplayName(bag, coffeeLookup)}</p>
-                  {bag.active ? <span className="rounded-full bg-green-100 px-2 py-1 text-xs text-green-700">Active</span> : null}
+                  {bag.active ? <span className="rounded-full bg-emerald-900/50 px-2 py-1 text-xs text-emerald-200">Active</span> : null}
                 </div>
                 <p className="mt-1 text-sm text-[var(--muted)]">Roast: {bag.roastDate || "-"} | Opened: {bag.openDate || "-"}</p>
                 <div className="mt-2 flex flex-wrap gap-2">
@@ -125,9 +125,9 @@ export const CoffeeDetailPage = () => {
                   {!bag.archived ? (
                     <SecondaryButton onClick={() => void archiveBag(bag.id)}>Archive</SecondaryButton>
                   ) : (
-                    <span className="rounded-lg bg-slate-200 px-3 py-2 text-xs text-slate-600">Archived</span>
+                    <span className="rounded-lg bg-[var(--line)] px-3 py-2 text-xs text-[var(--muted)]">Archived</span>
                   )}
-                  <SecondaryButton className="border-red-300 text-red-700" onClick={() => void hardDeleteBag(bag.id)}>
+                  <SecondaryButton className="border-red-700 text-red-300" onClick={() => void hardDeleteBag(bag.id)}>
                     Hard delete
                   </SecondaryButton>
                 </div>

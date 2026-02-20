@@ -140,7 +140,7 @@ export const BrewDetailPage = () => {
   };
 
   const content = useMemo(() => {
-    if (!state) return <p className="text-sm text-slate-500">Loading...</p>;
+    if (!state) return <p className="text-sm text-[var(--muted)]">Loading...</p>;
 
     return (
       <>
@@ -156,7 +156,7 @@ export const BrewDetailPage = () => {
           errors={errors}
           submitLabel="Save changes"
         />
-        <SecondaryButton className="w-full border-red-300 text-red-700" onClick={() => setShowConfirm(true)}>
+        <SecondaryButton className="w-full border-red-700 text-red-300" onClick={() => setShowConfirm(true)}>
           Delete brew
         </SecondaryButton>
       </>

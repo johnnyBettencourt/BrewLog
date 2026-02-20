@@ -1,15 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --bg-top: #f7f8fa;
-  --bg-mid: #eef1f5;
-  --bg-bottom: #e5eaef;
-  --panel: #ffffff;
-  --ink: #1f2937;
-  --muted: #5b6472;
-  --line: #d5dce5;
-  --brand: #3b2a1f;
-  --brand-strong: #2d2119;
+  --bg-top: #15110f;
+  --bg-mid: #0f0d0c;
+  --bg-bottom: #090807;
+  --panel: #1a1614;
+  --panel-muted: #221d1a;
+  --ink: #f4eee8;
+  --muted: #c5b7aa;
+  --line: #332a25;
+  --brand: #8c6a53;
+  --brand-strong: #755741;
   font-family: "Fraunces", "Avenir Next", "Segoe UI", serif;
   line-height: 1.4;
   font-weight: 400;
@@ -29,8 +30,8 @@ body {
   min-width: 320px;
   min-height: 100vh;
   background:
-    radial-gradient(circle at 15% 10%, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0) 35%),
-    radial-gradient(circle at 85% 0%, rgba(255, 244, 214, 0.7) 0%, rgba(255, 244, 214, 0) 30%),
+    radial-gradient(circle at 10% 10%, rgba(195, 148, 106, 0.12) 0%, rgba(195, 148, 106, 0) 35%),
+    radial-gradient(circle at 85% 0%, rgba(120, 94, 74, 0.2) 0%, rgba(120, 94, 74, 0) 34%),
     linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 50%, var(--bg-bottom) 100%);
 }
 

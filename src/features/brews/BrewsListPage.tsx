@@ -51,15 +51,15 @@ export const BrewsListPage = () => {
       <h1 className="text-2xl font-bold tracking-tight text-[var(--ink)]">Brews</h1>
 
       <div className="grid grid-cols-3 gap-2 rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-3 text-center text-sm shadow-sm">
-        <div className="rounded-xl bg-slate-50 p-2">
+        <div className="rounded-xl bg-[var(--panel-muted)] p-2">
           <p className="text-[var(--muted)]">Total</p>
           <p className="font-semibold text-[var(--ink)]">{stats.total}</p>
         </div>
-        <div className="rounded-xl bg-slate-50 p-2">
+        <div className="rounded-xl bg-[var(--panel-muted)] p-2">
           <p className="text-[var(--muted)]">Avg Rating</p>
           <p className="font-semibold text-[var(--ink)]">{stats.averageRating}</p>
         </div>
-        <div className="rounded-xl bg-slate-50 p-2">
+        <div className="rounded-xl bg-[var(--panel-muted)] p-2">
           <p className="text-[var(--muted)]">Last Brew</p>
           <p className="font-semibold text-xs text-[var(--ink)]">{stats.lastBrewDate ? new Date(stats.lastBrewDate).toLocaleDateString() : "-"}</p>
         </div>

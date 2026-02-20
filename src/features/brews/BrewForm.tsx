@@ -60,7 +60,7 @@ export const BrewForm = ({ title, bags, coffeeById, baskets, value, settings, on
     <section className="space-y-4 rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-3 shadow-sm">
       <h1 className="text-2xl font-bold tracking-tight text-[var(--ink)]">{title}</h1>
       {errors.length > 0 ? (
-        <div className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+        <div className="rounded-lg border border-red-700/60 bg-red-950/30 p-3 text-sm text-red-200">
           {errors.map((error) => (
             <div key={error}>{error}</div>
           ))}
@@ -142,7 +142,7 @@ export const BrewForm = ({ title, bags, coffeeById, baskets, value, settings, on
         </div>
       </div>
 
-      <div className="rounded-xl border border-blue-200 bg-blue-50 p-3 text-sm font-medium text-blue-900">
+      <div className="rounded-xl border border-[var(--line)] bg-[var(--panel-muted)] p-3 text-sm font-medium text-[var(--muted)]">
         Ratio: {ratio ? `1:${ratio}` : "Add dose and yield"}
       </div>
 
@@ -197,7 +197,7 @@ export const BrewForm = ({ title, bags, coffeeById, baskets, value, settings, on
             ) : null}
 
             {hasField("puckPrep") ? (
-              <div className="rounded-xl border border-[var(--line)] bg-slate-50 p-3">
+              <div className="rounded-xl border border-[var(--line)] bg-[var(--panel-muted)] p-3">
                 <p className="mb-2 text-sm font-semibold text-[var(--muted)]">Puck Prep Tools</p>
                 <div className="flex flex-wrap gap-2">
                   {["wdt", "puckScreen", "distributor"].map((key) => {

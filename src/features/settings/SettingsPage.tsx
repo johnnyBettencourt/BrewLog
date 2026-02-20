@@ -82,7 +82,7 @@ export const SettingsPage = () => {
           <p className="text-xs text-[var(--muted)]">{visibleCount} optional fields enabled</p>
         </div>
 
-        <label className="mb-3 flex min-h-12 items-center justify-between rounded-xl border border-[var(--line)] bg-slate-50 px-3 py-2">
+        <label className="mb-3 flex min-h-12 items-center justify-between rounded-xl border border-[var(--line)] bg-[var(--panel-muted)] px-3 py-2">
           <span>
             <p className="text-sm font-semibold text-[var(--ink)]">Show advanced section by default</p>
             <p className="text-xs text-[var(--muted)]">If off, advanced fields stay collapsed.</p>
@@ -91,7 +91,7 @@ export const SettingsPage = () => {
             type="button"
             onClick={() => updateShowAdvanced(!settings.showAdvancedByDefault)}
             className={`rounded-full px-3 py-1 text-xs font-semibold ${
-              settings.showAdvancedByDefault ? "bg-[var(--brand)] text-white" : "bg-slate-200 text-slate-700"
+              settings.showAdvancedByDefault ? "bg-[var(--brand)] text-white" : "bg-[var(--line)] text-[var(--muted)]"
             }`}
           >
             {settings.showAdvancedByDefault ? "On" : "Off"}
@@ -111,7 +111,7 @@ export const SettingsPage = () => {
                   type="button"
                   onClick={() => updateVisibility(field.key, !enabled)}
                   className={`rounded-full px-3 py-1 text-xs font-semibold ${
-                    enabled ? "bg-[var(--brand)] text-white" : "bg-slate-200 text-slate-700"
+                    enabled ? "bg-[var(--brand)] text-white" : "bg-[var(--line)] text-[var(--muted)]"
                   }`}
                 >
                   {enabled ? "Shown" : "Hidden"}
@@ -148,13 +148,13 @@ export const SettingsPage = () => {
 
         <div className="space-y-2">
           {baskets.map((basket) => (
-            <div key={basket.id} className="rounded-xl border border-[var(--line)] bg-slate-50 p-2">
+            <div key={basket.id} className="rounded-xl border border-[var(--line)] bg-[var(--panel-muted)] p-2">
               <div className="flex items-center justify-between gap-2">
                 <p className="text-sm font-semibold text-[var(--ink)]">
                   {basket.name} {basket.sizeGrams ? `(${basket.sizeGrams}g)` : ""}
                 </p>
                 {basket.archived ? (
-                  <span className="rounded-full bg-slate-200 px-2 py-1 text-xs text-slate-600">Archived</span>
+                  <span className="rounded-full bg-[var(--line)] px-2 py-1 text-xs text-[var(--muted)]">Archived</span>
                 ) : (
                   <SecondaryButton onClick={() => void archiveBasket(basket.id)}>Archive</SecondaryButton>
                 )}

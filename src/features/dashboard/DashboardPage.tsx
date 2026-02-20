@@ -91,7 +91,7 @@ export const DashboardPage = () => {
         </div>
         <div className="space-y-2">
           {brews.slice(0, 5).map((brew) => (
-            <Link key={brew.id} to={`/brews/${brew.id}`} className="block rounded-xl border border-[var(--line)] bg-slate-50 p-2">
+            <Link key={brew.id} to={`/brews/${brew.id}`} className="block rounded-xl border border-[var(--line)] bg-[var(--panel-muted)] p-2">
               <p className="text-sm font-semibold text-[var(--ink)]">{brew.drinkType || "espresso"}</p>
               <p className="text-xs text-[var(--muted)]">
                 {brew.doseGrams ?? "-"}g in / {brew.yieldGrams ?? "-"}g out ({brew.ratio ? `1:${brew.ratio}` : "-"})
