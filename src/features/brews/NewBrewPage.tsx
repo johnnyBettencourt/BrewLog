@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { bagRepo, brewRepo, getActiveBag } from "../../dal";
+import { bagRepo, basketRepo, brewRepo, getActiveBag } from "../../dal";
 import { clearDraft, readDraft, useAutosaveDraft } from "../../hooks/useAutosaveDraft";
 import { toNumberOrUndefined } from "../../lib/numbers";
 import { datetimeLocalValue, localToIso, nowIso } from "../../lib/time";
 import { validateBrew } from "../../lib/validation";
-import type { Bag } from "../../types/domain";
+import type { Bag, BasketProfile } from "../../types/domain";
 import { BrewForm, type BrewFormState } from "./BrewForm";
 
 const DRAFT_KEY = "brewlog:draft:new-brew";
@@ -17,8 +17,14 @@ const defaultState = (): BrewFormState => ({
   doseGrams: "",
   yieldGrams: "",
   timeSeconds: "",
+  preinfusionSeconds: "",
+  shotTimeMode: "includes_preinfusion",
   grindSetting: "",
+  basketId: "",
   basket: "",
+  wdt: false,
+  puckScreen: false,
+  distributor: false,
   tempC: "",
   pressureBar: "",
   overall: "",
@@ -30,6 +36,7 @@ const defaultState = (): BrewFormState => ({
 export const NewBrewPage = () => {
   const navigate = useNavigate();
   const [bags, setBags] = useState<Bag[]>([]);
+  const [baskets, setBaskets] = useState<BasketProfile[]>([]);
   const [state, setState] = useState<BrewFormState>(() => readDraft<BrewFormState>(DRAFT_KEY) ?? defaultState());
   const [errors, setErrors] = useState<string[]>([]);
 
@@ -38,7 +45,9 @@ export const NewBrewPage = () => {
   useEffect(() => {
     const load = async () => {
       const [allBags, activeBag] = await Promise.all([bagRepo.list(), getActiveBag()]);
+      const allBaskets = await basketRepo.list();
       setBags(allBags.filter((bag) => !bag.archived));
+      setBaskets(allBaskets);
       if (!state.bagId && activeBag) {
         setState((current) => ({ ...current, bagId: activeBag.id }));
       }
@@ -65,8 +74,16 @@ export const NewBrewPage = () => {
       doseGrams: payload.doseGrams,
       yieldGrams: payload.yieldGrams,
       timeSeconds: toNumberOrUndefined(state.timeSeconds),
+      preinfusionSeconds: toNumberOrUndefined(state.preinfusionSeconds),
+      shotTimeMode: state.shotTimeMode,
       grindSetting: state.grindSetting || undefined,
+      basketId: state.basketId || undefined,
       basket: state.basket || undefined,
+      puckPrep: {
+        wdt: state.wdt,
+        puckScreen: state.puckScreen,
+        distributor: state.distributor,
+      },
       tempC: toNumberOrUndefined(state.tempC) ?? null,
       pressureBar: toNumberOrUndefined(state.pressureBar) ?? null,
       tasting: {
@@ -84,5 +101,16 @@ export const NewBrewPage = () => {
     navigate("/brews");
   };
 
-  return <BrewForm title="Log Espresso Brew" bags={bags} value={state} onChange={setState} onSubmit={save} errors={errors} submitLabel="Save brew" />;
+  return (
+    <BrewForm
+      title="Log Espresso Brew"
+      bags={bags}
+      baskets={baskets}
+      value={state}
+      onChange={setState}
+      onSubmit={save}
+      errors={errors}
+      submitLabel="Save brew"
+    />
+  );
 };

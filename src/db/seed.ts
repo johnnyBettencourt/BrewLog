@@ -1,7 +1,7 @@
 import { v4 as uuid } from "uuid";
 import { getDb } from "./client";
 import { nowIso } from "../lib/time";
-import type { Bag, Coffee, EspressoBrew, MaintenanceTask } from "../types/domain";
+import type { Bag, BasketProfile, Coffee, EspressoBrew, MaintenanceTask } from "../types/domain";
 
 const META_KEY = "seeded_v1";
 
@@ -39,17 +39,36 @@ export const seedDevData = async () => {
     updatedAt: createdAt,
   };
 
+  const basket: BasketProfile = {
+    id: uuid(),
+    name: "VST 18g",
+    sizeGrams: 18,
+    notes: "Default basket",
+    archived: false,
+    createdAt,
+    updatedAt: createdAt,
+  };
+
   const brew: EspressoBrew = {
     id: uuid(),
     method: "espresso",
     bagId: bag.id,
+    basketId: basket.id,
     drinkType: "espresso",
     doseGrams: 18,
     yieldGrams: 36,
     ratio: 2,
     timeSeconds: 28,
+    preinfusionSeconds: 6,
+    shotTimeMode: "includes_preinfusion",
     grindSetting: "2.5",
-    basket: "18g VST",
+    basket: basket.name,
+    puckPrep: {
+      wdt: true,
+      puckScreen: true,
+      distributor: false,
+      tamp: "flat",
+    },
     tasting: {
       overall: 4,
       extractionNote: "balanced",
@@ -72,10 +91,11 @@ export const seedDevData = async () => {
     updatedAt: createdAt,
   };
 
-  const tx = db.transaction(["coffees", "bags", "brews", "maintenanceTasks", "meta"], "readwrite");
+  const tx = db.transaction(["coffees", "bags", "baskets", "brews", "maintenanceTasks", "meta"], "readwrite");
   await Promise.all([
     tx.objectStore("coffees").put(coffee),
     tx.objectStore("bags").put(bag),
+    tx.objectStore("baskets").put(basket),
     tx.objectStore("brews").put(brew),
     tx.objectStore("maintenanceTasks").put(task),
     tx.objectStore("meta").put({ key: META_KEY, value: "true" }),

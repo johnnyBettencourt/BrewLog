@@ -1,4 +1,4 @@
-import type { Bag, Coffee, EspressoBrew, MaintenanceTask } from "./domain";
+import type { Bag, BasketProfile, Coffee, EspressoBrew, MaintenanceTask } from "./domain";
 
 export type CoffeeCreateInput = Omit<Coffee, "id" | "createdAt" | "updatedAt" | "archived">;
 export type CoffeeUpdateInput = Partial<Omit<Coffee, "id" | "createdAt">>;
@@ -15,6 +15,9 @@ export type BrewUpdateInput =
 
 export type MaintenanceCreateInput = Omit<MaintenanceTask, "id" | "createdAt" | "updatedAt" | "nextDueAt">;
 export type MaintenanceUpdateInput = Partial<Omit<MaintenanceTask, "id" | "createdAt" | "updatedAt" | "nextDueAt">>;
+
+export type BasketCreateInput = Omit<BasketProfile, "id" | "createdAt" | "updatedAt" | "archived">;
+export type BasketUpdateInput = Partial<Omit<BasketProfile, "id" | "createdAt">>;
 
 export interface BrewFilter {
   bagId?: string;

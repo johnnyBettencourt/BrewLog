@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { bagRepo, brewRepo } from "../../dal";
+import { bagRepo, basketRepo, brewRepo } from "../../dal";
 import { ConfirmDialog } from "../../components/ConfirmDialog";
 import { SecondaryButton } from "../../components/ui/Button";
 import { datetimeLocalValue, localToIso } from "../../lib/time";
 import { toNumberOrUndefined } from "../../lib/numbers";
 import { validateBrew } from "../../lib/validation";
-import type { Bag } from "../../types/domain";
+import type { Bag, BasketProfile } from "../../types/domain";
 import { BrewForm, type BrewFormState } from "./BrewForm";
 
 const toFormState = (createdAt: string): BrewFormState => ({
@@ -16,8 +16,14 @@ const toFormState = (createdAt: string): BrewFormState => ({
   doseGrams: "",
   yieldGrams: "",
   timeSeconds: "",
+  preinfusionSeconds: "",
+  shotTimeMode: "includes_preinfusion",
   grindSetting: "",
+  basketId: "",
   basket: "",
+  wdt: false,
+  puckScreen: false,
+  distributor: false,
   tempC: "",
   pressureBar: "",
   overall: "",
@@ -30,19 +36,21 @@ export const BrewDetailPage = () => {
   const navigate = useNavigate();
   const { id = "" } = useParams();
   const [bags, setBags] = useState<Bag[]>([]);
+  const [baskets, setBaskets] = useState<BasketProfile[]>([]);
   const [state, setState] = useState<BrewFormState | null>(null);
   const [errors, setErrors] = useState<string[]>([]);
   const [showConfirm, setShowConfirm] = useState(false);
 
   useEffect(() => {
     const load = async () => {
-      const [brew, allBags] = await Promise.all([brewRepo.getById(id), bagRepo.list(true)]);
+      const [brew, allBags, allBaskets] = await Promise.all([brewRepo.getById(id), bagRepo.list(true), basketRepo.list(true)]);
       if (!brew) {
         navigate("/brews");
         return;
       }
 
       setBags(allBags);
+      setBaskets(allBaskets);
       setState({
         ...toFormState(brew.createdAt),
         bagId: brew.bagId || "",
@@ -50,8 +58,14 @@ export const BrewDetailPage = () => {
         doseGrams: brew.doseGrams?.toString() || "",
         yieldGrams: brew.yieldGrams?.toString() || "",
         timeSeconds: brew.timeSeconds?.toString() || "",
+        preinfusionSeconds: brew.preinfusionSeconds?.toString() || "",
+        shotTimeMode: brew.shotTimeMode || "includes_preinfusion",
         grindSetting: brew.grindSetting || "",
+        basketId: brew.basketId || "",
         basket: brew.basket || "",
+        wdt: !!brew.puckPrep?.wdt,
+        puckScreen: !!brew.puckPrep?.puckScreen,
+        distributor: !!brew.puckPrep?.distributor,
         tempC: brew.tempC?.toString() || "",
         pressureBar: brew.pressureBar?.toString() || "",
         overall: brew.tasting?.overall?.toString() || "",
@@ -84,8 +98,16 @@ export const BrewDetailPage = () => {
       doseGrams: payload.doseGrams,
       yieldGrams: payload.yieldGrams,
       timeSeconds: toNumberOrUndefined(state.timeSeconds),
+      preinfusionSeconds: toNumberOrUndefined(state.preinfusionSeconds),
+      shotTimeMode: state.shotTimeMode,
       grindSetting: state.grindSetting || undefined,
+      basketId: state.basketId || undefined,
       basket: state.basket || undefined,
+      puckPrep: {
+        wdt: state.wdt,
+        puckScreen: state.puckScreen,
+        distributor: state.distributor,
+      },
       tempC: toNumberOrUndefined(state.tempC) ?? null,
       pressureBar: toNumberOrUndefined(state.pressureBar) ?? null,
       tasting: {
@@ -113,7 +135,16 @@ export const BrewDetailPage = () => {
 
     return (
       <>
-        <BrewForm title="Edit Brew" bags={bags} value={state} onChange={setState} onSubmit={save} errors={errors} submitLabel="Save changes" />
+        <BrewForm
+          title="Edit Brew"
+          bags={bags}
+          baskets={baskets}
+          value={state}
+          onChange={setState}
+          onSubmit={save}
+          errors={errors}
+          submitLabel="Save changes"
+        />
         <SecondaryButton className="w-full border-red-300 text-red-700" onClick={() => setShowConfirm(true)}>
           Delete brew
         </SecondaryButton>

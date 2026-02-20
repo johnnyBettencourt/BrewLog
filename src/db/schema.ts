@@ -1,8 +1,8 @@
 import type { DBSchema } from "idb";
-import type { Bag, Coffee, EspressoBrew, MaintenanceTask } from "../types/domain";
+import type { Bag, BasketProfile, Coffee, EspressoBrew, MaintenanceTask } from "../types/domain";
 
 export const DB_NAME = "brewlog-db";
-export const DB_VERSION = 1;
+export const DB_VERSION = 2;
 
 export interface BrewLogSchema extends DBSchema {
   coffees: {
@@ -31,6 +31,10 @@ export interface BrewLogSchema extends DBSchema {
     indexes: {
       nextDueAt: string;
     };
+  };
+  baskets: {
+    key: string;
+    value: BasketProfile;
   };
   meta: {
     key: string;

@@ -33,16 +33,20 @@ export interface EspressoBrew {
   updatedAt: IsoDateTime;
   method: BrewMethod;
   bagId?: string;
+  basketId?: string;
   drinkType?: "espresso" | "americano" | "latte" | "cappuccino" | "other";
   doseGrams?: number;
   yieldGrams?: number;
   ratio?: number;
   timeSeconds?: number;
+  preinfusionSeconds?: number;
+  shotTimeMode?: "includes_preinfusion" | "excludes_preinfusion";
   grindSetting?: string;
   basket?: string;
   puckPrep?: {
     wdt?: boolean;
     puckScreen?: boolean;
+    distributor?: boolean;
     tamp?: string;
     notes?: string;
   };
@@ -54,6 +58,16 @@ export interface EspressoBrew {
     notesText?: string;
   };
   tags?: string[];
+}
+
+export interface BasketProfile {
+  id: string;
+  name: string;
+  sizeGrams?: number;
+  notes?: string;
+  archived: boolean;
+  createdAt: IsoDateTime;
+  updatedAt: IsoDateTime;
 }
 
 export interface MaintenanceTask {
@@ -71,6 +85,7 @@ export interface MaintenanceTask {
 export interface ExportPayload {
   coffees: Coffee[];
   bags: Bag[];
+  baskets: BasketProfile[];
   brews: EspressoBrew[];
   maintenanceTasks: MaintenanceTask[];
 }

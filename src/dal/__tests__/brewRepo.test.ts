@@ -10,8 +10,16 @@ describe("brewRepo", () => {
   });
 
   it("computes ratio on create", async () => {
-    const brew = await brewRepo.create({ doseGrams: 18, yieldGrams: 36, drinkType: "espresso" });
+    const brew = await brewRepo.create({
+      doseGrams: 18,
+      yieldGrams: 36,
+      drinkType: "espresso",
+      preinfusionSeconds: 6,
+      shotTimeMode: "includes_preinfusion",
+    });
     expect(brew.ratio).toBe(2);
+    expect(brew.preinfusionSeconds).toBe(6);
+    expect(brew.shotTimeMode).toBe("includes_preinfusion");
   });
 
   it("filters by bag and rating", async () => {
