@@ -1,0 +1,24 @@
+import type { Bag, Coffee, EspressoBrew, MaintenanceTask } from "./domain";
+
+export type CoffeeCreateInput = Omit<Coffee, "id" | "createdAt" | "updatedAt" | "archived">;
+export type CoffeeUpdateInput = Partial<Omit<Coffee, "id" | "createdAt">>;
+
+export type BagCreateInput = Omit<Bag, "id" | "createdAt" | "updatedAt" | "archived">;
+export type BagUpdateInput = Partial<Omit<Bag, "id" | "coffeeId" | "createdAt">>;
+
+export type BrewCreateInput = Omit<EspressoBrew, "id" | "createdAt" | "updatedAt" | "method" | "ratio"> & {
+  createdAt?: string;
+};
+
+export type BrewUpdateInput =
+  Partial<Omit<EspressoBrew, "id" | "createdAt" | "updatedAt" | "method" | "ratio">> & { createdAt?: string };
+
+export type MaintenanceCreateInput = Omit<MaintenanceTask, "id" | "createdAt" | "updatedAt" | "nextDueAt">;
+export type MaintenanceUpdateInput = Partial<Omit<MaintenanceTask, "id" | "createdAt" | "updatedAt" | "nextDueAt">>;
+
+export interface BrewFilter {
+  bagId?: string;
+  rating?: number;
+  dateFrom?: string;
+  dateTo?: string;
+}
