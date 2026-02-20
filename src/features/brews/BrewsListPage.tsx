@@ -1,14 +1,16 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { bagRepo, brewRepo } from "../../dal";
+import { bagRepo, brewRepo, coffeeRepo } from "../../dal";
 import { EmptyState } from "../../components/EmptyState";
 import { FieldLabel, SelectInput, TextInput } from "../../components/ui/Field";
+import { bagDisplayName } from "../../lib/display";
 import { datetimeLocalValue } from "../../lib/time";
-import type { Bag, EspressoBrew } from "../../types/domain";
+import type { Bag, Coffee, EspressoBrew } from "../../types/domain";
 
 export const BrewsListPage = () => {
   const [brews, setBrews] = useState<EspressoBrew[]>([]);
   const [bags, setBags] = useState<Bag[]>([]);
+  const [coffeeById, setCoffeeById] = useState<Map<string, Coffee>>(new Map());
   const [bagId, setBagId] = useState("");
   const [rating, setRating] = useState("");
   const [dateFrom, setDateFrom] = useState("");
@@ -16,9 +18,10 @@ export const BrewsListPage = () => {
 
   useEffect(() => {
     const load = async () => {
-      const [allBrews, allBags] = await Promise.all([brewRepo.list(), bagRepo.list(true)]);
+      const [allBrews, allBags, coffees] = await Promise.all([brewRepo.list(), bagRepo.list(true), coffeeRepo.list(true)]);
       setBrews(allBrews);
       setBags(allBags);
+      setCoffeeById(new Map(coffees.map((coffee) => [coffee.id, coffee])));
     };
     void load();
   }, []);
@@ -69,7 +72,7 @@ export const BrewsListPage = () => {
             <option value="">All</option>
             {bags.map((bag) => (
               <option key={bag.id} value={bag.id}>
-                {bag.label || bag.id}
+                {bagDisplayName(bag, coffeeById)}
               </option>
             ))}
           </SelectInput>

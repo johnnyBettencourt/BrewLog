@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { bagRepo, coffeeRepo, ReferencedBagError, setActiveBag } from "../../dal";
 import { SecondaryButton } from "../../components/ui/Button";
+import { bagDisplayName } from "../../lib/display";
 import { BagForm } from "./BagForm";
 import type { Bag, Coffee } from "../../types/domain";
 
@@ -11,6 +12,7 @@ export const CoffeeDetailPage = () => {
   const [bags, setBags] = useState<Bag[]>([]);
   const [error, setError] = useState("");
   const [form, setForm] = useState({ label: "", roastDate: "", openDate: "", notes: "", active: false });
+  const coffeeLookup = coffee ? new Map([[coffee.id, coffee]]) : new Map();
 
   const load = async () => {
     const [nextCoffee, nextBags] = await Promise.all([coffeeRepo.getById(coffeeId), bagRepo.listByCoffee(coffeeId, true)]);
@@ -71,7 +73,7 @@ export const CoffeeDetailPage = () => {
         {bags.map((bag) => (
           <div key={bag.id} className="rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-3 shadow-sm">
             <div className="flex items-center justify-between">
-              <p className="font-semibold text-[var(--ink)]">{bag.label || bag.id}</p>
+              <p className="font-semibold text-[var(--ink)]">{bagDisplayName(bag, coffeeLookup)}</p>
               {bag.active ? <span className="rounded-full bg-green-100 px-2 py-1 text-xs text-green-700">Active</span> : null}
             </div>
             <p className="mt-1 text-sm text-[var(--muted)]">Roast: {bag.roastDate || "-"} | Opened: {bag.openDate || "-"}</p>

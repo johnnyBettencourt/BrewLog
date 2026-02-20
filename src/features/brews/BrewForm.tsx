@@ -1,8 +1,9 @@
 import { useMemo, useState } from "react";
 import { Button, SecondaryButton } from "../../components/ui/Button";
 import { FieldLabel, SelectInput, TextArea, TextInput } from "../../components/ui/Field";
+import { bagDisplayName } from "../../lib/display";
 import { computeRatio } from "../../lib/numbers";
-import type { Bag, BasketProfile } from "../../types/domain";
+import type { Bag, BasketProfile, Coffee } from "../../types/domain";
 import type { BrewFormSettings } from "../../types/settings";
 
 export interface BrewFormState {
@@ -31,6 +32,7 @@ export interface BrewFormState {
 interface BrewFormProps {
   title: string;
   bags: Bag[];
+  coffeeById: Map<string, Coffee>;
   baskets: BasketProfile[];
   value: BrewFormState;
   settings: BrewFormSettings;
@@ -40,7 +42,7 @@ interface BrewFormProps {
   submitLabel: string;
 }
 
-export const BrewForm = ({ title, bags, baskets, value, settings, onChange, onSubmit, errors = [], submitLabel }: BrewFormProps) => {
+export const BrewForm = ({ title, bags, coffeeById, baskets, value, settings, onChange, onSubmit, errors = [], submitLabel }: BrewFormProps) => {
   const ratio = useMemo(
     () => computeRatio(Number(value.doseGrams || 0), Number(value.yieldGrams || 0)),
     [value.doseGrams, value.yieldGrams],
@@ -77,7 +79,7 @@ export const BrewForm = ({ title, bags, baskets, value, settings, onChange, onSu
             <option value="">No bag</option>
             {bags.map((bag) => (
               <option key={bag.id} value={bag.id}>
-                {bag.label || bag.id}
+                {bagDisplayName(bag, coffeeById)}
               </option>
             ))}
           </SelectInput>

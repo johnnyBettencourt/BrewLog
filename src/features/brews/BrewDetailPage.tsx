@@ -1,13 +1,13 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { bagRepo, basketRepo, brewRepo } from "../../dal";
+import { bagRepo, basketRepo, brewRepo, coffeeRepo } from "../../dal";
 import { ConfirmDialog } from "../../components/ConfirmDialog";
 import { SecondaryButton } from "../../components/ui/Button";
 import { getBrewFormSettings } from "../../lib/formSettings";
 import { datetimeLocalValue, localToIso } from "../../lib/time";
 import { toNumberOrUndefined } from "../../lib/numbers";
 import { validateBrew } from "../../lib/validation";
-import type { Bag, BasketProfile } from "../../types/domain";
+import type { Bag, BasketProfile, Coffee } from "../../types/domain";
 import { BrewForm, type BrewFormState } from "./BrewForm";
 
 const toFormState = (createdAt: string): BrewFormState => ({
@@ -37,6 +37,7 @@ export const BrewDetailPage = () => {
   const navigate = useNavigate();
   const { id = "" } = useParams();
   const [bags, setBags] = useState<Bag[]>([]);
+  const [coffeeById, setCoffeeById] = useState<Map<string, Coffee>>(new Map());
   const [baskets, setBaskets] = useState<BasketProfile[]>([]);
   const [state, setState] = useState<BrewFormState | null>(null);
   const [errors, setErrors] = useState<string[]>([]);
@@ -45,13 +46,19 @@ export const BrewDetailPage = () => {
 
   useEffect(() => {
     const load = async () => {
-      const [brew, allBags, allBaskets] = await Promise.all([brewRepo.getById(id), bagRepo.list(true), basketRepo.list(true)]);
+      const [brew, allBags, allBaskets, coffees] = await Promise.all([
+        brewRepo.getById(id),
+        bagRepo.list(true),
+        basketRepo.list(true),
+        coffeeRepo.list(true),
+      ]);
       if (!brew) {
         navigate("/brews");
         return;
       }
 
       setBags(allBags);
+      setCoffeeById(new Map(coffees.map((coffee) => [coffee.id, coffee])));
       setBaskets(allBaskets);
       setState({
         ...toFormState(brew.createdAt),
@@ -140,6 +147,7 @@ export const BrewDetailPage = () => {
         <BrewForm
           title="Edit Brew"
           bags={bags}
+          coffeeById={coffeeById}
           baskets={baskets}
           value={state}
           settings={formSettings}

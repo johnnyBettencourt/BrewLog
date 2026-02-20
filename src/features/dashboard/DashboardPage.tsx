@@ -1,20 +1,28 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { brewRepo, getActiveBag, maintenanceRepo } from "../../dal";
+import { brewRepo, coffeeRepo, getActiveBag, maintenanceRepo } from "../../dal";
+import { bagDisplayName } from "../../lib/display";
 import { maintenanceStatus } from "../../lib/time";
-import type { Bag, EspressoBrew, MaintenanceTask } from "../../types/domain";
+import type { Bag, Coffee, EspressoBrew, MaintenanceTask } from "../../types/domain";
 
 export const DashboardPage = () => {
   const [brews, setBrews] = useState<EspressoBrew[]>([]);
   const [tasks, setTasks] = useState<MaintenanceTask[]>([]);
   const [activeBag, setActiveBag] = useState<Bag | undefined>();
+  const [coffeeById, setCoffeeById] = useState<Map<string, Coffee>>(new Map());
 
   useEffect(() => {
     const load = async () => {
-      const [recentBrews, maintenanceTasks, bag] = await Promise.all([brewRepo.list(), maintenanceRepo.list(), getActiveBag()]);
+      const [recentBrews, maintenanceTasks, bag, coffees] = await Promise.all([
+        brewRepo.list(),
+        maintenanceRepo.list(),
+        getActiveBag(),
+        coffeeRepo.list(true),
+      ]);
       setBrews(recentBrews);
       setTasks(maintenanceTasks);
       setActiveBag(bag);
+      setCoffeeById(new Map(coffees.map((coffee) => [coffee.id, coffee])));
     };
     void load();
   }, []);
@@ -59,7 +67,7 @@ export const DashboardPage = () => {
 
       <div className="rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-3 shadow-sm">
         <p className="text-sm font-semibold text-[var(--ink)]">Active Bag</p>
-        <p className="text-sm text-[var(--muted)]">{activeBag ? activeBag.label || activeBag.id : "No active bag set"}</p>
+        <p className="text-sm text-[var(--muted)]">{activeBag ? bagDisplayName(activeBag, coffeeById) : "No active bag set"}</p>
       </div>
 
       <div className="grid grid-cols-2 gap-2">

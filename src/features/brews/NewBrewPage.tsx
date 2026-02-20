@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { bagRepo, basketRepo, brewRepo, getActiveBag } from "../../dal";
+import { bagRepo, basketRepo, brewRepo, coffeeRepo, getActiveBag } from "../../dal";
 import { clearDraft, readDraft, useAutosaveDraft } from "../../hooks/useAutosaveDraft";
 import { getBrewFormSettings } from "../../lib/formSettings";
 import { toNumberOrUndefined } from "../../lib/numbers";
 import { datetimeLocalValue, localToIso, nowIso } from "../../lib/time";
 import { validateBrew } from "../../lib/validation";
-import type { Bag, BasketProfile } from "../../types/domain";
+import type { Bag, BasketProfile, Coffee } from "../../types/domain";
 import { BrewForm, type BrewFormState } from "./BrewForm";
 
 const DRAFT_KEY = "brewlog:draft:new-brew";
@@ -38,6 +38,7 @@ export const NewBrewPage = () => {
   const navigate = useNavigate();
   const [bags, setBags] = useState<Bag[]>([]);
   const [baskets, setBaskets] = useState<BasketProfile[]>([]);
+  const [coffeeById, setCoffeeById] = useState<Map<string, Coffee>>(new Map());
   const [state, setState] = useState<BrewFormState>(() => readDraft<BrewFormState>(DRAFT_KEY) ?? defaultState());
   const [errors, setErrors] = useState<string[]>([]);
   const [formSettings] = useState(getBrewFormSettings());
@@ -46,10 +47,11 @@ export const NewBrewPage = () => {
 
   useEffect(() => {
     const load = async () => {
-      const [allBags, activeBag] = await Promise.all([bagRepo.list(), getActiveBag()]);
+      const [allBags, activeBag, coffees] = await Promise.all([bagRepo.list(), getActiveBag(), coffeeRepo.list(true)]);
       const allBaskets = await basketRepo.list();
       setBags(allBags.filter((bag) => !bag.archived));
       setBaskets(allBaskets);
+      setCoffeeById(new Map(coffees.map((coffee) => [coffee.id, coffee])));
       if (!state.bagId && activeBag) {
         setState((current) => ({ ...current, bagId: activeBag.id }));
       }
@@ -107,6 +109,7 @@ export const NewBrewPage = () => {
     <BrewForm
       title="Log Espresso Brew"
       bags={bags}
+      coffeeById={coffeeById}
       baskets={baskets}
       value={state}
       settings={formSettings}
