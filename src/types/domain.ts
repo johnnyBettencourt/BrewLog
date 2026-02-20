@@ -47,6 +47,7 @@ export interface EspressoBrew {
     wdt?: boolean;
     puckScreen?: boolean;
     distributor?: boolean;
+    toolsUsed?: string[];
     tamp?: string;
     notes?: string;
   };
@@ -70,6 +71,16 @@ export interface BasketProfile {
   updatedAt: IsoDateTime;
 }
 
+export interface PuckPrepTool {
+  id: string;
+  name: string;
+  category?: string;
+  notes?: string;
+  archived: boolean;
+  createdAt: IsoDateTime;
+  updatedAt: IsoDateTime;
+}
+
 export interface MaintenanceTask {
   id: string;
   toolName: string;
@@ -86,6 +97,7 @@ export interface ExportPayload {
   coffees: Coffee[];
   bags: Bag[];
   baskets: BasketProfile[];
+  puckPrepTools: PuckPrepTool[];
   brews: EspressoBrew[];
   maintenanceTasks: MaintenanceTask[];
 }

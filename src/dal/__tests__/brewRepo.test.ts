@@ -16,10 +16,14 @@ describe("brewRepo", () => {
       drinkType: "espresso",
       preinfusionSeconds: 6,
       shotTimeMode: "includes_preinfusion",
+      puckPrep: {
+        toolsUsed: ["tool-1", "tool-2"],
+      },
     });
     expect(brew.ratio).toBe(2);
     expect(brew.preinfusionSeconds).toBe(6);
     expect(brew.shotTimeMode).toBe("includes_preinfusion");
+    expect(brew.puckPrep?.toolsUsed).toEqual(["tool-1", "tool-2"]);
   });
 
   it("filters by bag and rating", async () => {

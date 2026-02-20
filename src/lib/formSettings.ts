@@ -2,9 +2,10 @@ import type { BrewFormSettings } from "../types/settings";
 import { defaultBrewFormSettings } from "../types/settings";
 
 const KEY = "brewlog:settings:brew-form";
+const ALLOWED_FIELDS = new Set(defaultBrewFormSettings.visibleFields);
 
 const cleanSettings = (input: BrewFormSettings): BrewFormSettings => {
-  const visibleFields = Array.from(new Set(input.visibleFields));
+  const visibleFields = Array.from(new Set(input.visibleFields.filter((field) => ALLOWED_FIELDS.has(field))));
   return {
     showAdvancedByDefault: !!input.showAdvancedByDefault,
     visibleFields,

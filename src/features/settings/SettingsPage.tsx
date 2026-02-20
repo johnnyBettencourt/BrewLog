@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { basketRepo } from "../../dal";
+import { basketRepo, puckPrepToolRepo } from "../../dal";
 import { SecondaryButton } from "../../components/ui/Button";
 import { FieldLabel, TextArea, TextInput } from "../../components/ui/Field";
 import { getBrewFormSettings, setBrewFormSettings } from "../../lib/formSettings";
-import type { BasketProfile } from "../../types/domain";
+import type { BasketProfile, PuckPrepTool } from "../../types/domain";
 import type { BrewFieldKey } from "../../types/settings";
 
 const optionalFields: Array<{ key: BrewFieldKey; label: string; help: string }> = [
@@ -22,11 +22,14 @@ const optionalFields: Array<{ key: BrewFieldKey; label: string; help: string }> 
 export const SettingsPage = () => {
   const [settings, setSettings] = useState(getBrewFormSettings());
   const [baskets, setBaskets] = useState<BasketProfile[]>([]);
+  const [puckPrepTools, setPuckPrepTools] = useState<PuckPrepTool[]>([]);
   const [basketForm, setBasketForm] = useState({ name: "", sizeGrams: "", notes: "" });
+  const [toolForm, setToolForm] = useState({ name: "", category: "", notes: "" });
 
   const load = async () => {
-    const nextBaskets = await basketRepo.list(true);
+    const [nextBaskets, nextPuckPrepTools] = await Promise.all([basketRepo.list(true), puckPrepToolRepo.list(true)]);
     setBaskets(nextBaskets);
+    setPuckPrepTools(nextPuckPrepTools);
   };
 
   useEffect(() => {
@@ -57,6 +60,22 @@ export const SettingsPage = () => {
 
   const archiveBasket = async (id: string) => {
     await basketRepo.archive(id);
+    await load();
+  };
+
+  const addTool = async () => {
+    if (!toolForm.name.trim()) return;
+    await puckPrepToolRepo.create({
+      name: toolForm.name.trim(),
+      category: toolForm.category || undefined,
+      notes: toolForm.notes || undefined,
+    });
+    setToolForm({ name: "", category: "", notes: "" });
+    await load();
+  };
+
+  const archiveTool = async (id: string) => {
+    await puckPrepToolRepo.archive(id);
     await load();
   };
 
@@ -137,6 +156,48 @@ export const SettingsPage = () => {
                   <span className="rounded-full bg-[var(--line)] px-2 py-1 text-xs text-[var(--muted)]">Archived</span>
                 ) : (
                   <SecondaryButton onClick={() => void archiveBasket(basket.id)}>Archive</SecondaryButton>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="space-y-3 rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-3 shadow-sm">
+        <h2 className="text-base font-semibold text-[var(--ink)]">Puck Prep Tool Library</h2>
+        <div className="grid grid-cols-2 gap-3">
+          <div>
+            <FieldLabel>Tool Name</FieldLabel>
+            <TextInput value={toolForm.name} onChange={(event) => setToolForm((prev) => ({ ...prev, name: event.target.value }))} />
+          </div>
+          <div>
+            <FieldLabel>Category</FieldLabel>
+            <TextInput
+              value={toolForm.category}
+              onChange={(event) => setToolForm((prev) => ({ ...prev, category: event.target.value }))}
+              placeholder="distribution, tamping, puck"
+            />
+          </div>
+        </div>
+        <div>
+          <FieldLabel>Notes</FieldLabel>
+          <TextArea value={toolForm.notes} onChange={(event) => setToolForm((prev) => ({ ...prev, notes: event.target.value }))} />
+        </div>
+        <SecondaryButton className="w-full" onClick={addTool}>
+          Add puck prep tool
+        </SecondaryButton>
+
+        <div className="space-y-2">
+          {puckPrepTools.map((tool) => (
+            <div key={tool.id} className="rounded-xl border border-[var(--line)] bg-[var(--panel-muted)] p-2">
+              <div className="flex items-center justify-between gap-2">
+                <p className="text-sm font-semibold text-[var(--ink)]">
+                  {tool.name} {tool.category ? `(${tool.category})` : ""}
+                </p>
+                {tool.archived ? (
+                  <span className="rounded-full bg-[var(--line)] px-2 py-1 text-xs text-[var(--muted)]">Archived</span>
+                ) : (
+                  <SecondaryButton onClick={() => void archiveTool(tool.id)}>Archive</SecondaryButton>
                 )}
               </div>
             </div>

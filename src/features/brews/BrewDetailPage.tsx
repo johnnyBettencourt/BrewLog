@@ -1,13 +1,13 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { bagRepo, basketRepo, brewRepo, coffeeRepo } from "../../dal";
+import { bagRepo, basketRepo, brewRepo, coffeeRepo, puckPrepToolRepo } from "../../dal";
 import { ConfirmDialog } from "../../components/ConfirmDialog";
 import { SecondaryButton } from "../../components/ui/Button";
 import { getBrewFormSettings } from "../../lib/formSettings";
 import { datetimeLocalValue, localToIso } from "../../lib/time";
 import { toNumberOrUndefined } from "../../lib/numbers";
 import { validateBrew } from "../../lib/validation";
-import type { Bag, BasketProfile, Coffee } from "../../types/domain";
+import type { Bag, BasketProfile, Coffee, PuckPrepTool } from "../../types/domain";
 import { BrewForm, type BrewFormState } from "./BrewForm";
 
 const toFormState = (createdAt: string): BrewFormState => ({
@@ -22,9 +22,7 @@ const toFormState = (createdAt: string): BrewFormState => ({
   grindSetting: "",
   basketId: "",
   basket: "",
-  wdt: false,
-  puckScreen: false,
-  distributor: false,
+  selectedPuckPrepToolIds: [],
   tempC: "",
   pressureBar: "",
   overall: "",
@@ -39,6 +37,7 @@ export const BrewDetailPage = () => {
   const [bags, setBags] = useState<Bag[]>([]);
   const [coffeeById, setCoffeeById] = useState<Map<string, Coffee>>(new Map());
   const [baskets, setBaskets] = useState<BasketProfile[]>([]);
+  const [puckPrepTools, setPuckPrepTools] = useState<PuckPrepTool[]>([]);
   const [state, setState] = useState<BrewFormState | null>(null);
   const [errors, setErrors] = useState<string[]>([]);
   const [showConfirm, setShowConfirm] = useState(false);
@@ -46,10 +45,11 @@ export const BrewDetailPage = () => {
 
   useEffect(() => {
     const load = async () => {
-      const [brew, allBags, allBaskets, coffees] = await Promise.all([
+      const [brew, allBags, allBaskets, allPuckPrepTools, coffees] = await Promise.all([
         brewRepo.getById(id),
         bagRepo.list(true),
         basketRepo.list(true),
+        puckPrepToolRepo.list(true),
         coffeeRepo.list(true),
       ]);
       if (!brew) {
@@ -60,6 +60,7 @@ export const BrewDetailPage = () => {
       setBags(allBags);
       setCoffeeById(new Map(coffees.map((coffee) => [coffee.id, coffee])));
       setBaskets(allBaskets);
+      setPuckPrepTools(allPuckPrepTools);
       setState({
         ...toFormState(brew.createdAt),
         bagId: brew.bagId || "",
@@ -72,9 +73,7 @@ export const BrewDetailPage = () => {
         grindSetting: brew.grindSetting || "",
         basketId: brew.basketId || "",
         basket: brew.basket || "",
-        wdt: !!brew.puckPrep?.wdt,
-        puckScreen: !!brew.puckPrep?.puckScreen,
-        distributor: !!brew.puckPrep?.distributor,
+        selectedPuckPrepToolIds: brew.puckPrep?.toolsUsed || [],
         tempC: brew.tempC?.toString() || "",
         pressureBar: brew.pressureBar?.toString() || "",
         overall: brew.tasting?.overall?.toString() || "",
@@ -113,9 +112,7 @@ export const BrewDetailPage = () => {
       basketId: state.basketId || undefined,
       basket: state.basket || undefined,
       puckPrep: {
-        wdt: state.wdt,
-        puckScreen: state.puckScreen,
-        distributor: state.distributor,
+        toolsUsed: state.selectedPuckPrepToolIds,
       },
       tempC: toNumberOrUndefined(state.tempC) ?? null,
       pressureBar: toNumberOrUndefined(state.pressureBar) ?? null,
@@ -149,6 +146,7 @@ export const BrewDetailPage = () => {
           bags={bags}
           coffeeById={coffeeById}
           baskets={baskets}
+          puckPrepTools={puckPrepTools}
           value={state}
           settings={formSettings}
           onChange={setState}
@@ -161,7 +159,7 @@ export const BrewDetailPage = () => {
         </SecondaryButton>
       </>
     );
-  }, [state, bags, errors]);
+  }, [state, bags, coffeeById, baskets, puckPrepTools, errors]);
 
   return (
     <section className="space-y-4">

@@ -8,6 +8,7 @@ export const runMigrations = (db: IDBPDatabase<BrewLogSchema>, oldVersion: numbe
     const brewStore = db.createObjectStore("brews", { keyPath: "id" });
     const maintenanceStore = db.createObjectStore("maintenanceTasks", { keyPath: "id" });
     db.createObjectStore("baskets", { keyPath: "id" });
+    db.createObjectStore("puckPrepTools", { keyPath: "id" });
     db.createObjectStore("meta", { keyPath: "key" });
 
     bagStore.createIndex("coffeeId", "coffeeId");
@@ -24,6 +25,12 @@ export const runMigrations = (db: IDBPDatabase<BrewLogSchema>, oldVersion: numbe
   if (oldVersion < 2) {
     if (!db.objectStoreNames.contains("baskets")) {
       db.createObjectStore("baskets", { keyPath: "id" });
+    }
+  }
+
+  if (oldVersion < 3) {
+    if (!db.objectStoreNames.contains("puckPrepTools")) {
+      db.createObjectStore("puckPrepTools", { keyPath: "id" });
     }
   }
 };

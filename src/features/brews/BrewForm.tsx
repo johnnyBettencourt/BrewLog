@@ -3,7 +3,7 @@ import { Button } from "../../components/ui/Button";
 import { FieldLabel, SelectInput, TextArea, TextInput } from "../../components/ui/Field";
 import { bagDisplayName } from "../../lib/display";
 import { computeRatio } from "../../lib/numbers";
-import type { Bag, BasketProfile, Coffee } from "../../types/domain";
+import type { Bag, BasketProfile, Coffee, PuckPrepTool } from "../../types/domain";
 import type { BrewFormSettings } from "../../types/settings";
 
 export interface BrewFormState {
@@ -18,9 +18,7 @@ export interface BrewFormState {
   grindSetting: string;
   basketId: string;
   basket: string;
-  wdt: boolean;
-  puckScreen: boolean;
-  distributor: boolean;
+  selectedPuckPrepToolIds: string[];
   tempC: string;
   pressureBar: string;
   overall: string;
@@ -34,6 +32,7 @@ interface BrewFormProps {
   bags: Bag[];
   coffeeById: Map<string, Coffee>;
   baskets: BasketProfile[];
+  puckPrepTools: PuckPrepTool[];
   value: BrewFormState;
   settings: BrewFormSettings;
   errors?: string[];
@@ -42,7 +41,19 @@ interface BrewFormProps {
   submitLabel: string;
 }
 
-export const BrewForm = ({ title, bags, coffeeById, baskets, value, settings, onChange, onSubmit, errors = [], submitLabel }: BrewFormProps) => {
+export const BrewForm = ({
+  title,
+  bags,
+  coffeeById,
+  baskets,
+  puckPrepTools,
+  value,
+  settings,
+  onChange,
+  onSubmit,
+  errors = [],
+  submitLabel,
+}: BrewFormProps) => {
   const ratio = useMemo(
     () => computeRatio(Number(value.doseGrams || 0), Number(value.yieldGrams || 0)),
     [value.doseGrams, value.yieldGrams],
@@ -51,8 +62,12 @@ export const BrewForm = ({ title, bags, coffeeById, baskets, value, settings, on
   const update = (patch: Partial<BrewFormState>) => onChange({ ...value, ...patch });
   const hasField = (field: string) => settings.visibleFields.includes(field as never);
 
-  const toggleChip = (key: "wdt" | "puckScreen" | "distributor") => {
-    update({ [key]: !value[key] } as Partial<BrewFormState>);
+  const toggleToolChip = (toolId: string) => {
+    const selected = value.selectedPuckPrepToolIds.includes(toolId);
+    const selectedPuckPrepToolIds = selected
+      ? value.selectedPuckPrepToolIds.filter((id) => id !== toolId)
+      : [...value.selectedPuckPrepToolIds, toolId];
+    update({ selectedPuckPrepToolIds });
   };
 
   return (
@@ -187,24 +202,27 @@ export const BrewForm = ({ title, bags, coffeeById, baskets, value, settings, on
         {hasField("puckPrep") ? (
           <div className="rounded-xl border border-[var(--line)] bg-[var(--panel-muted)] p-3">
             <p className="mb-2 text-sm font-semibold text-[var(--muted)]">Puck Prep Tools</p>
-            <div className="flex flex-wrap gap-2">
-              {["wdt", "puckScreen", "distributor"].map((key) => {
-                const active = value[key as "wdt" | "puckScreen" | "distributor"];
-                const label = key === "wdt" ? "WDT" : key === "puckScreen" ? "Puck Screen" : "Distributor";
-                return (
-                  <button
-                    key={key}
-                    type="button"
-                    onClick={() => toggleChip(key as "wdt" | "puckScreen" | "distributor")}
-                    className={`min-h-11 rounded-full border px-4 text-sm font-semibold transition ${
-                      active ? "border-[var(--brand)] bg-[var(--brand)] text-white" : "border-[var(--line)] bg-[var(--panel)] text-[var(--ink)]"
-                    }`}
-                  >
-                    {label}
-                  </button>
-                );
-              })}
-            </div>
+            {puckPrepTools.length === 0 ? (
+              <p className="text-xs text-[var(--muted)]">Add tools in Settings to enable quick puck prep logging.</p>
+            ) : (
+              <div className="flex flex-wrap gap-2">
+                {puckPrepTools.map((tool) => {
+                  const active = value.selectedPuckPrepToolIds.includes(tool.id);
+                  return (
+                    <button
+                      key={tool.id}
+                      type="button"
+                      onClick={() => toggleToolChip(tool.id)}
+                      className={`min-h-11 rounded-full border px-4 text-sm font-semibold transition ${
+                        active ? "border-[var(--brand)] bg-[var(--brand)] text-white" : "border-[var(--line)] bg-[var(--panel)] text-[var(--ink)]"
+                      }`}
+                    >
+                      {tool.name}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </div>
         ) : null}
 
