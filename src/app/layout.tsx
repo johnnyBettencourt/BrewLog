@@ -1,11 +1,10 @@
 import { Link, Outlet, useLocation } from "react-router-dom";
 
 const navItems = [
+  { to: "/dashboard", label: "Home" },
   { to: "/brew/new", label: "New" },
   { to: "/brews", label: "Brews" },
-  { to: "/coffees", label: "Coffees" },
-  { to: "/maintenance", label: "Maintain" },
-  { to: "/export", label: "Export" },
+  { to: "/settings", label: "Settings" },
 ];
 
 export const AppLayout = () => {
@@ -30,7 +29,7 @@ export const AppLayout = () => {
       </main>
 
       <nav className="fixed bottom-0 left-0 right-0 px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
-        <div className="mx-auto grid max-w-2xl grid-cols-5 gap-1 rounded-2xl border border-[var(--line)] bg-[rgba(255,253,249,0.95)] p-1 shadow-lg backdrop-blur">
+        <div className="mx-auto grid max-w-2xl grid-cols-4 gap-1 rounded-2xl border border-[var(--line)] bg-[rgba(255,253,249,0.95)] p-1 shadow-lg backdrop-blur">
           {navItems.map((item) => {
             const active = location.pathname === item.to || location.pathname.startsWith(`${item.to}/`);
             return (

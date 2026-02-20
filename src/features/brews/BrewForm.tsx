@@ -1,8 +1,9 @@
-import { useMemo } from "react";
-import { Button } from "../../components/ui/Button";
+import { useMemo, useState } from "react";
+import { Button, SecondaryButton } from "../../components/ui/Button";
 import { FieldLabel, SelectInput, TextArea, TextInput } from "../../components/ui/Field";
 import { computeRatio } from "../../lib/numbers";
 import type { Bag, BasketProfile } from "../../types/domain";
+import type { BrewFormSettings } from "../../types/settings";
 
 export interface BrewFormState {
   createdAt: string;
@@ -32,19 +33,26 @@ interface BrewFormProps {
   bags: Bag[];
   baskets: BasketProfile[];
   value: BrewFormState;
+  settings: BrewFormSettings;
   errors?: string[];
   onChange: (next: BrewFormState) => void;
   onSubmit: () => void;
   submitLabel: string;
 }
 
-export const BrewForm = ({ title, bags, baskets, value, onChange, onSubmit, errors = [], submitLabel }: BrewFormProps) => {
+export const BrewForm = ({ title, bags, baskets, value, settings, onChange, onSubmit, errors = [], submitLabel }: BrewFormProps) => {
   const ratio = useMemo(
     () => computeRatio(Number(value.doseGrams || 0), Number(value.yieldGrams || 0)),
     [value.doseGrams, value.yieldGrams],
   );
+  const [showAdvanced, setShowAdvanced] = useState(settings.showAdvancedByDefault);
 
   const update = (patch: Partial<BrewFormState>) => onChange({ ...value, ...patch });
+  const hasField = (field: string) => settings.visibleFields.includes(field as never);
+
+  const toggleChip = (key: "wdt" | "puckScreen" | "distributor") => {
+    update({ [key]: !value[key] } as Partial<BrewFormState>);
+  };
 
   return (
     <section className="space-y-4 rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-3 shadow-sm">
@@ -57,35 +65,37 @@ export const BrewForm = ({ title, bags, baskets, value, onChange, onSubmit, erro
         </div>
       ) : null}
 
-      <div>
-        <FieldLabel>Date & time</FieldLabel>
-        <TextInput type="datetime-local" value={value.createdAt} onChange={(event) => update({ createdAt: event.target.value })} />
-      </div>
-
-      <div>
-        <FieldLabel>Bag</FieldLabel>
-        <SelectInput value={value.bagId} onChange={(event) => update({ bagId: event.target.value })}>
-          <option value="">No bag</option>
-          {bags.map((bag) => (
-            <option key={bag.id} value={bag.id}>
-              {bag.label || bag.id}
-            </option>
-          ))}
-        </SelectInput>
-      </div>
-
-      <div>
-        <FieldLabel>Drink type</FieldLabel>
-        <SelectInput value={value.drinkType} onChange={(event) => update({ drinkType: event.target.value as BrewFormState["drinkType"] })}>
-          <option value="espresso">espresso</option>
-          <option value="americano">americano</option>
-          <option value="latte">latte</option>
-          <option value="cappuccino">cappuccino</option>
-          <option value="other">other</option>
-        </SelectInput>
-      </div>
-
       <div className="grid grid-cols-2 gap-3">
+        <div className="col-span-2">
+          <FieldLabel>Date & time</FieldLabel>
+          <TextInput type="datetime-local" value={value.createdAt} onChange={(event) => update({ createdAt: event.target.value })} />
+        </div>
+
+        <div className="col-span-2">
+          <FieldLabel>Bag</FieldLabel>
+          <SelectInput value={value.bagId} onChange={(event) => update({ bagId: event.target.value })}>
+            <option value="">No bag</option>
+            {bags.map((bag) => (
+              <option key={bag.id} value={bag.id}>
+                {bag.label || bag.id}
+              </option>
+            ))}
+          </SelectInput>
+        </div>
+
+        {hasField("drinkType") ? (
+          <div className="col-span-2">
+            <FieldLabel>Drink type</FieldLabel>
+            <SelectInput value={value.drinkType} onChange={(event) => update({ drinkType: event.target.value as BrewFormState["drinkType"] })}>
+              <option value="espresso">espresso</option>
+              <option value="americano">americano</option>
+              <option value="latte">latte</option>
+              <option value="cappuccino">cappuccino</option>
+              <option value="other">other</option>
+            </SelectInput>
+          </div>
+        ) : null}
+
         <div>
           <FieldLabel>Dose (g)</FieldLabel>
           <TextInput value={value.doseGrams} onChange={(event) => update({ doseGrams: event.target.value })} inputMode="decimal" />
@@ -94,125 +104,152 @@ export const BrewForm = ({ title, bags, baskets, value, onChange, onSubmit, erro
           <FieldLabel>Yield (g)</FieldLabel>
           <TextInput value={value.yieldGrams} onChange={(event) => update({ yieldGrams: event.target.value })} inputMode="decimal" />
         </div>
+
+        <div>
+          <FieldLabel>Shot time (sec)</FieldLabel>
+          <TextInput value={value.timeSeconds} onChange={(event) => update({ timeSeconds: event.target.value })} inputMode="numeric" />
+        </div>
+
+        {hasField("preinfusion") ? (
+          <div>
+            <FieldLabel>Preinfusion (sec)</FieldLabel>
+            <TextInput
+              value={value.preinfusionSeconds}
+              onChange={(event) => update({ preinfusionSeconds: event.target.value })}
+              inputMode="numeric"
+            />
+          </div>
+        ) : null}
+
+        <div>
+          <FieldLabel>Overall (1-5)</FieldLabel>
+          <TextInput value={value.overall} onChange={(event) => update({ overall: event.target.value })} inputMode="numeric" />
+        </div>
+
+        <div>
+          <FieldLabel>Extraction</FieldLabel>
+          <SelectInput
+            value={value.extractionNote}
+            onChange={(event) => update({ extractionNote: event.target.value as BrewFormState["extractionNote"] })}
+          >
+            <option value="unknown">unknown</option>
+            <option value="under">under</option>
+            <option value="balanced">balanced</option>
+            <option value="over">over</option>
+          </SelectInput>
+        </div>
       </div>
 
       <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm font-medium text-amber-900">
         Ratio: {ratio ? `1:${ratio}` : "Add dose and yield"}
       </div>
 
-      <div className="grid grid-cols-2 gap-3">
-        <div>
-          <FieldLabel>Time (sec)</FieldLabel>
-          <TextInput value={value.timeSeconds} onChange={(event) => update({ timeSeconds: event.target.value })} inputMode="numeric" />
+      <div className="rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-2">
+        <div className="flex items-center justify-between">
+          <p className="px-1 text-sm font-semibold text-[var(--ink)]">Advanced</p>
+          <SecondaryButton className="min-h-10 px-3 py-1" onClick={() => setShowAdvanced((v) => !v)}>
+            {showAdvanced ? "Hide" : "Show"}
+          </SecondaryButton>
         </div>
-        <div>
-          <FieldLabel>Preinfusion (sec)</FieldLabel>
-          <TextInput
-            value={value.preinfusionSeconds}
-            onChange={(event) => update({ preinfusionSeconds: event.target.value })}
-            inputMode="numeric"
-          />
-        </div>
-      </div>
 
-      <div>
-        <FieldLabel>Shot time mode</FieldLabel>
-        <SelectInput
-          value={value.shotTimeMode}
-          onChange={(event) => update({ shotTimeMode: event.target.value as BrewFormState["shotTimeMode"] })}
-        >
-          <option value="includes_preinfusion">time includes preinfusion</option>
-          <option value="excludes_preinfusion">time excludes preinfusion</option>
-        </SelectInput>
-      </div>
+        {showAdvanced ? (
+          <div className="mt-3 space-y-3">
+            {hasField("shotTimeMode") ? (
+              <div>
+                <FieldLabel>Shot time mode</FieldLabel>
+                <SelectInput
+                  value={value.shotTimeMode}
+                  onChange={(event) => update({ shotTimeMode: event.target.value as BrewFormState["shotTimeMode"] })}
+                >
+                  <option value="includes_preinfusion">time includes preinfusion</option>
+                  <option value="excludes_preinfusion">time excludes preinfusion</option>
+                </SelectInput>
+              </div>
+            ) : null}
 
-      <div className="grid grid-cols-2 gap-3">
-        <div>
-          <FieldLabel>Overall (1-5)</FieldLabel>
-          <TextInput value={value.overall} onChange={(event) => update({ overall: event.target.value })} inputMode="numeric" />
-        </div>
-      </div>
+            {hasField("basket") ? (
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <FieldLabel>Basket Profile</FieldLabel>
+                  <SelectInput value={value.basketId} onChange={(event) => update({ basketId: event.target.value })}>
+                    <option value="">None</option>
+                    {baskets.map((basket) => (
+                      <option key={basket.id} value={basket.id}>
+                        {basket.name}
+                      </option>
+                    ))}
+                  </SelectInput>
+                </div>
+                <div>
+                  <FieldLabel>Basket notes</FieldLabel>
+                  <TextInput value={value.basket} onChange={(event) => update({ basket: event.target.value })} />
+                </div>
+              </div>
+            ) : null}
 
-      <div>
-        <FieldLabel>Extraction</FieldLabel>
-        <SelectInput
-          value={value.extractionNote}
-          onChange={(event) => update({ extractionNote: event.target.value as BrewFormState["extractionNote"] })}
-        >
-          <option value="unknown">unknown</option>
-          <option value="under">under</option>
-          <option value="balanced">balanced</option>
-          <option value="over">over</option>
-        </SelectInput>
-      </div>
+            {hasField("grindSetting") ? (
+              <div>
+                <FieldLabel>Grind setting</FieldLabel>
+                <TextInput value={value.grindSetting} onChange={(event) => update({ grindSetting: event.target.value })} />
+              </div>
+            ) : null}
 
-      <div className="grid grid-cols-2 gap-3">
-        <div>
-          <FieldLabel>Basket Profile</FieldLabel>
-          <SelectInput value={value.basketId} onChange={(event) => update({ basketId: event.target.value })}>
-            <option value="">None</option>
-            {baskets.map((basket) => (
-              <option key={basket.id} value={basket.id}>
-                {basket.name}
-              </option>
-            ))}
-          </SelectInput>
-        </div>
-        <div>
-          <FieldLabel>Grind setting</FieldLabel>
-          <TextInput value={value.grindSetting} onChange={(event) => update({ grindSetting: event.target.value })} />
-        </div>
-        <div>
-          <FieldLabel>Basket notes (optional)</FieldLabel>
-          <TextInput value={value.basket} onChange={(event) => update({ basket: event.target.value })} />
-        </div>
-      </div>
+            {hasField("puckPrep") ? (
+              <div className="rounded-xl border border-[var(--line)] bg-amber-50/40 p-3">
+                <p className="mb-2 text-sm font-semibold text-[var(--muted)]">Puck Prep Tools</p>
+                <div className="flex flex-wrap gap-2">
+                  {["wdt", "puckScreen", "distributor"].map((key) => {
+                    const active = value[key as "wdt" | "puckScreen" | "distributor"];
+                    const label = key === "wdt" ? "WDT" : key === "puckScreen" ? "Puck Screen" : "Distributor";
+                    return (
+                      <button
+                        key={key}
+                        type="button"
+                        onClick={() => toggleChip(key as "wdt" | "puckScreen" | "distributor")}
+                        className={`min-h-11 rounded-full border px-4 text-sm font-semibold transition ${
+                          active ? "border-[var(--brand)] bg-[var(--brand)] text-amber-50" : "border-[var(--line)] bg-[var(--panel)] text-[var(--ink)]"
+                        }`}
+                      >
+                        {label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            ) : null}
 
-      <div className="rounded-xl border border-[var(--line)] bg-amber-50/40 p-3">
-        <p className="mb-2 text-sm font-semibold text-[var(--muted)]">Puck Prep Tools</p>
-        <div className="grid grid-cols-3 gap-2 text-sm text-[var(--muted)]">
-          <label className="flex min-h-12 items-center gap-2">
-            <input type="checkbox" checked={value.wdt} onChange={(event) => update({ wdt: event.target.checked })} />
-            WDT
-          </label>
-          <label className="flex min-h-12 items-center gap-2">
-            <input
-              type="checkbox"
-              checked={value.puckScreen}
-              onChange={(event) => update({ puckScreen: event.target.checked })}
-            />
-            Puck Screen
-          </label>
-          <label className="flex min-h-12 items-center gap-2">
-            <input
-              type="checkbox"
-              checked={value.distributor}
-              onChange={(event) => update({ distributor: event.target.checked })}
-            />
-            Distributor
-          </label>
-        </div>
-      </div>
+            {(hasField("temp") || hasField("pressure")) ? (
+              <div className="grid grid-cols-2 gap-3">
+                {hasField("temp") ? (
+                  <div>
+                    <FieldLabel>Temp C</FieldLabel>
+                    <TextInput value={value.tempC} onChange={(event) => update({ tempC: event.target.value })} inputMode="decimal" />
+                  </div>
+                ) : null}
+                {hasField("pressure") ? (
+                  <div>
+                    <FieldLabel>Pressure bar</FieldLabel>
+                    <TextInput value={value.pressureBar} onChange={(event) => update({ pressureBar: event.target.value })} inputMode="decimal" />
+                  </div>
+                ) : null}
+              </div>
+            ) : null}
 
-      <div className="grid grid-cols-2 gap-3">
-        <div>
-          <FieldLabel>Temp C</FieldLabel>
-          <TextInput value={value.tempC} onChange={(event) => update({ tempC: event.target.value })} inputMode="decimal" />
-        </div>
-        <div>
-          <FieldLabel>Pressure bar</FieldLabel>
-          <TextInput value={value.pressureBar} onChange={(event) => update({ pressureBar: event.target.value })} inputMode="decimal" />
-        </div>
-      </div>
+            {hasField("tags") ? (
+              <div>
+                <FieldLabel>Tags (comma separated)</FieldLabel>
+                <TextInput value={value.tags} onChange={(event) => update({ tags: event.target.value })} />
+              </div>
+            ) : null}
 
-      <div>
-        <FieldLabel>Tags (comma separated)</FieldLabel>
-        <TextInput value={value.tags} onChange={(event) => update({ tags: event.target.value })} />
-      </div>
-
-      <div>
-        <FieldLabel>Notes</FieldLabel>
-        <TextArea value={value.notesText} onChange={(event) => update({ notesText: event.target.value })} />
+            {hasField("notes") ? (
+              <div>
+                <FieldLabel>Notes</FieldLabel>
+                <TextArea value={value.notesText} onChange={(event) => update({ notesText: event.target.value })} />
+              </div>
+            ) : null}
+          </div>
+        ) : null}
       </div>
 
       <Button className="w-full" onClick={onSubmit}>

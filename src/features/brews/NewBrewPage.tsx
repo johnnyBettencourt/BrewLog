@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { bagRepo, basketRepo, brewRepo, getActiveBag } from "../../dal";
 import { clearDraft, readDraft, useAutosaveDraft } from "../../hooks/useAutosaveDraft";
+import { getBrewFormSettings } from "../../lib/formSettings";
 import { toNumberOrUndefined } from "../../lib/numbers";
 import { datetimeLocalValue, localToIso, nowIso } from "../../lib/time";
 import { validateBrew } from "../../lib/validation";
@@ -39,6 +40,7 @@ export const NewBrewPage = () => {
   const [baskets, setBaskets] = useState<BasketProfile[]>([]);
   const [state, setState] = useState<BrewFormState>(() => readDraft<BrewFormState>(DRAFT_KEY) ?? defaultState());
   const [errors, setErrors] = useState<string[]>([]);
+  const [formSettings] = useState(getBrewFormSettings());
 
   useAutosaveDraft(DRAFT_KEY, state);
 
@@ -107,6 +109,7 @@ export const NewBrewPage = () => {
       bags={bags}
       baskets={baskets}
       value={state}
+      settings={formSettings}
       onChange={setState}
       onSubmit={save}
       errors={errors}

@@ -3,6 +3,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { bagRepo, basketRepo, brewRepo } from "../../dal";
 import { ConfirmDialog } from "../../components/ConfirmDialog";
 import { SecondaryButton } from "../../components/ui/Button";
+import { getBrewFormSettings } from "../../lib/formSettings";
 import { datetimeLocalValue, localToIso } from "../../lib/time";
 import { toNumberOrUndefined } from "../../lib/numbers";
 import { validateBrew } from "../../lib/validation";
@@ -40,6 +41,7 @@ export const BrewDetailPage = () => {
   const [state, setState] = useState<BrewFormState | null>(null);
   const [errors, setErrors] = useState<string[]>([]);
   const [showConfirm, setShowConfirm] = useState(false);
+  const [formSettings] = useState(getBrewFormSettings());
 
   useEffect(() => {
     const load = async () => {
@@ -140,6 +142,7 @@ export const BrewDetailPage = () => {
           bags={bags}
           baskets={baskets}
           value={state}
+          settings={formSettings}
           onChange={setState}
           onSubmit={save}
           errors={errors}
