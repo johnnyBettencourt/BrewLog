@@ -1,0 +1,155 @@
+import { useMemo } from "react";
+import { Button } from "../../components/ui/Button";
+import { FieldLabel, SelectInput, TextArea, TextInput } from "../../components/ui/Field";
+import { computeRatio } from "../../lib/numbers";
+import type { Bag } from "../../types/domain";
+
+export interface BrewFormState {
+  createdAt: string;
+  bagId: string;
+  drinkType: "espresso" | "americano" | "latte" | "cappuccino" | "other";
+  doseGrams: string;
+  yieldGrams: string;
+  timeSeconds: string;
+  grindSetting: string;
+  basket: string;
+  tempC: string;
+  pressureBar: string;
+  overall: string;
+  extractionNote: "under" | "balanced" | "over" | "unknown";
+  notesText: string;
+  tags: string;
+}
+
+interface BrewFormProps {
+  title: string;
+  bags: Bag[];
+  value: BrewFormState;
+  errors?: string[];
+  onChange: (next: BrewFormState) => void;
+  onSubmit: () => void;
+  submitLabel: string;
+}
+
+export const BrewForm = ({ title, bags, value, onChange, onSubmit, errors = [], submitLabel }: BrewFormProps) => {
+  const ratio = useMemo(
+    () => computeRatio(Number(value.doseGrams || 0), Number(value.yieldGrams || 0)),
+    [value.doseGrams, value.yieldGrams],
+  );
+
+  const update = (patch: Partial<BrewFormState>) => onChange({ ...value, ...patch });
+
+  return (
+    <section className="space-y-4">
+      <h1 className="text-xl font-semibold text-slate-900">{title}</h1>
+      {errors.length > 0 ? (
+        <div className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+          {errors.map((error) => (
+            <div key={error}>{error}</div>
+          ))}
+        </div>
+      ) : null}
+
+      <div>
+        <FieldLabel>Date & time</FieldLabel>
+        <TextInput type="datetime-local" value={value.createdAt} onChange={(event) => update({ createdAt: event.target.value })} />
+      </div>
+
+      <div>
+        <FieldLabel>Bag</FieldLabel>
+        <SelectInput value={value.bagId} onChange={(event) => update({ bagId: event.target.value })}>
+          <option value="">No bag</option>
+          {bags.map((bag) => (
+            <option key={bag.id} value={bag.id}>
+              {bag.label || bag.id}
+            </option>
+          ))}
+        </SelectInput>
+      </div>
+
+      <div>
+        <FieldLabel>Drink type</FieldLabel>
+        <SelectInput value={value.drinkType} onChange={(event) => update({ drinkType: event.target.value as BrewFormState["drinkType"] })}>
+          <option value="espresso">espresso</option>
+          <option value="americano">americano</option>
+          <option value="latte">latte</option>
+          <option value="cappuccino">cappuccino</option>
+          <option value="other">other</option>
+        </SelectInput>
+      </div>
+
+      <div className="grid grid-cols-2 gap-3">
+        <div>
+          <FieldLabel>Dose (g)</FieldLabel>
+          <TextInput value={value.doseGrams} onChange={(event) => update({ doseGrams: event.target.value })} inputMode="decimal" />
+        </div>
+        <div>
+          <FieldLabel>Yield (g)</FieldLabel>
+          <TextInput value={value.yieldGrams} onChange={(event) => update({ yieldGrams: event.target.value })} inputMode="decimal" />
+        </div>
+      </div>
+
+      <div className="rounded-lg bg-slate-100 p-3 text-sm text-slate-700">Ratio: {ratio ? `1:${ratio}` : "Add dose and yield"}</div>
+
+      <div className="grid grid-cols-2 gap-3">
+        <div>
+          <FieldLabel>Time (sec)</FieldLabel>
+          <TextInput value={value.timeSeconds} onChange={(event) => update({ timeSeconds: event.target.value })} inputMode="numeric" />
+        </div>
+        <div>
+          <FieldLabel>Overall (1-5)</FieldLabel>
+          <TextInput value={value.overall} onChange={(event) => update({ overall: event.target.value })} inputMode="numeric" />
+        </div>
+      </div>
+
+      <div>
+        <FieldLabel>Extraction</FieldLabel>
+        <SelectInput
+          value={value.extractionNote}
+          onChange={(event) => update({ extractionNote: event.target.value as BrewFormState["extractionNote"] })}
+        >
+          <option value="unknown">unknown</option>
+          <option value="under">under</option>
+          <option value="balanced">balanced</option>
+          <option value="over">over</option>
+        </SelectInput>
+      </div>
+
+      <div className="grid grid-cols-2 gap-3">
+        <div>
+          <FieldLabel>Grind</FieldLabel>
+          <TextInput value={value.grindSetting} onChange={(event) => update({ grindSetting: event.target.value })} />
+        </div>
+        <div>
+          <FieldLabel>Basket</FieldLabel>
+          <TextInput value={value.basket} onChange={(event) => update({ basket: event.target.value })} />
+        </div>
+      </div>
+
+      <div className="grid grid-cols-2 gap-3">
+        <div>
+          <FieldLabel>Temp C</FieldLabel>
+          <TextInput value={value.tempC} onChange={(event) => update({ tempC: event.target.value })} inputMode="decimal" />
+        </div>
+        <div>
+          <FieldLabel>Pressure bar</FieldLabel>
+          <TextInput value={value.pressureBar} onChange={(event) => update({ pressureBar: event.target.value })} inputMode="decimal" />
+        </div>
+      </div>
+
+      <div>
+        <FieldLabel>Tags (comma separated)</FieldLabel>
+        <TextInput value={value.tags} onChange={(event) => update({ tags: event.target.value })} />
+      </div>
+
+      <div>
+        <FieldLabel>Notes</FieldLabel>
+        <TextArea value={value.notesText} onChange={(event) => update({ notesText: event.target.value })} />
+      </div>
+
+      <Button className="w-full" onClick={onSubmit}>
+        {submitLabel}
+      </Button>
+    </section>
+  );
+};
