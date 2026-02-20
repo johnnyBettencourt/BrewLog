@@ -12,6 +12,8 @@ export const CoffeeDetailPage = () => {
   const [bags, setBags] = useState<Bag[]>([]);
   const [error, setError] = useState("");
   const [form, setForm] = useState({ label: "", roastDate: "", openDate: "", notes: "", active: false });
+  const [editingBagId, setEditingBagId] = useState<string | null>(null);
+  const [editForm, setEditForm] = useState({ label: "", roastDate: "", openDate: "", notes: "", active: false });
   const coffeeLookup = coffee ? new Map([[coffee.id, coffee]]) : new Map();
 
   const load = async () => {
@@ -39,6 +41,29 @@ export const CoffeeDetailPage = () => {
 
   const archiveBag = async (id: string) => {
     await bagRepo.archive(id);
+    await load();
+  };
+
+  const startEdit = (bag: Bag) => {
+    setEditingBagId(bag.id);
+    setEditForm({
+      label: bag.label || "",
+      roastDate: bag.roastDate || "",
+      openDate: bag.openDate || "",
+      notes: bag.notes || "",
+      active: bag.active,
+    });
+  };
+
+  const saveEdit = async (id: string) => {
+    await bagRepo.update(id, {
+      label: editForm.label || undefined,
+      roastDate: editForm.roastDate || undefined,
+      openDate: editForm.openDate || undefined,
+      notes: editForm.notes || undefined,
+      active: editForm.active,
+    });
+    setEditingBagId(null);
     await load();
   };
 
@@ -72,24 +97,42 @@ export const CoffeeDetailPage = () => {
       <div className="space-y-2">
         {bags.map((bag) => (
           <div key={bag.id} className="rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-3 shadow-sm">
-            <div className="flex items-center justify-between">
-              <p className="font-semibold text-[var(--ink)]">{bagDisplayName(bag, coffeeLookup)}</p>
-              {bag.active ? <span className="rounded-full bg-green-100 px-2 py-1 text-xs text-green-700">Active</span> : null}
-            </div>
-            <p className="mt-1 text-sm text-[var(--muted)]">Roast: {bag.roastDate || "-"} | Opened: {bag.openDate || "-"}</p>
-            <div className="mt-2 flex flex-wrap gap-2">
-              {!bag.active ? (
-                <SecondaryButton onClick={() => void setActiveBag(bag.id).then(load)}>Set active</SecondaryButton>
-              ) : null}
-              {!bag.archived ? (
-                <SecondaryButton onClick={() => void archiveBag(bag.id)}>Archive</SecondaryButton>
-              ) : (
-                <span className="rounded-lg bg-slate-200 px-3 py-2 text-xs text-slate-600">Archived</span>
-              )}
-              <SecondaryButton className="border-red-300 text-red-700" onClick={() => void hardDeleteBag(bag.id)}>
-                Hard delete
-              </SecondaryButton>
-            </div>
+            {editingBagId === bag.id ? (
+              <div className="space-y-2">
+                <BagForm
+                  title="Edit Bag"
+                  submitLabel="Save changes"
+                  {...editForm}
+                  onChange={(patch) => setEditForm((current) => ({ ...current, ...patch }))}
+                  onSubmit={() => void saveEdit(bag.id)}
+                />
+                <SecondaryButton className="w-full" onClick={() => setEditingBagId(null)}>
+                  Cancel
+                </SecondaryButton>
+              </div>
+            ) : (
+              <>
+                <div className="flex items-center justify-between">
+                  <p className="font-semibold text-[var(--ink)]">{bagDisplayName(bag, coffeeLookup)}</p>
+                  {bag.active ? <span className="rounded-full bg-green-100 px-2 py-1 text-xs text-green-700">Active</span> : null}
+                </div>
+                <p className="mt-1 text-sm text-[var(--muted)]">Roast: {bag.roastDate || "-"} | Opened: {bag.openDate || "-"}</p>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  <SecondaryButton onClick={() => startEdit(bag)}>Edit</SecondaryButton>
+                  {!bag.active ? (
+                    <SecondaryButton onClick={() => void setActiveBag(bag.id).then(load)}>Set active</SecondaryButton>
+                  ) : null}
+                  {!bag.archived ? (
+                    <SecondaryButton onClick={() => void archiveBag(bag.id)}>Archive</SecondaryButton>
+                  ) : (
+                    <span className="rounded-lg bg-slate-200 px-3 py-2 text-xs text-slate-600">Archived</span>
+                  )}
+                  <SecondaryButton className="border-red-300 text-red-700" onClick={() => void hardDeleteBag(bag.id)}>
+                    Hard delete
+                  </SecondaryButton>
+                </div>
+              </>
+            )}
           </div>
         ))}
       </div>

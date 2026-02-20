@@ -2,6 +2,8 @@ import { Button } from "../../components/ui/Button";
 import { FieldLabel, TextArea, TextInput } from "../../components/ui/Field";
 
 interface BagFormProps {
+  title?: string;
+  submitLabel?: string;
   label: string;
   roastDate: string;
   openDate: string;
@@ -11,9 +13,19 @@ interface BagFormProps {
   onSubmit: () => void;
 }
 
-export const BagForm = ({ label, roastDate, openDate, notes, active, onChange, onSubmit }: BagFormProps) => (
+export const BagForm = ({
+  title = "Add Bag",
+  submitLabel = "Save bag",
+  label,
+  roastDate,
+  openDate,
+  notes,
+  active,
+  onChange,
+  onSubmit,
+}: BagFormProps) => (
   <div className="space-y-3 rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-3 shadow-sm">
-    <h2 className="text-base font-semibold text-[var(--ink)]">Add Bag</h2>
+    <h2 className="text-base font-semibold text-[var(--ink)]">{title}</h2>
     <div>
       <FieldLabel>Label</FieldLabel>
       <TextInput value={label} onChange={(event) => onChange({ label: event.target.value })} />
@@ -39,7 +51,7 @@ export const BagForm = ({ label, roastDate, openDate, notes, active, onChange, o
       <TextArea value={notes} onChange={(event) => onChange({ notes: event.target.value })} />
     </div>
     <Button className="w-full" onClick={onSubmit}>
-      Save bag
+      {submitLabel}
     </Button>
   </div>
 );
