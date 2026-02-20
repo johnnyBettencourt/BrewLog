@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --bg-top: #f5f0e7;
-  --bg-mid: #efe7d9;
-  --bg-bottom: #e5dece;
-  --panel: #fffdf9;
-  --ink: #1f1a16;
-  --muted: #6f655a;
-  --line: #d5c8b4;
-  --brand: #6b3f1f;
-  --brand-strong: #553117;
+  --bg-top: #f7f8fa;
+  --bg-mid: #eef1f5;
+  --bg-bottom: #e5eaef;
+  --panel: #ffffff;
+  --ink: #1f2937;
+  --muted: #5b6472;
+  --line: #d5dce5;
+  --brand: #3b2a1f;
+  --brand-strong: #2d2119;
   font-family: "Fraunces", "Avenir Next", "Segoe UI", serif;
   line-height: 1.4;
   font-weight: 400;

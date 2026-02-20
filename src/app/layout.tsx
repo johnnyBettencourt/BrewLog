@@ -38,8 +38,8 @@ export const AppLayout = () => {
                 to={item.to}
                 className={`flex min-h-12 items-center justify-center rounded-xl text-xs font-semibold tracking-wide transition ${
                   active
-                    ? "bg-[var(--brand)] text-amber-50 shadow-sm"
-                    : "text-[var(--muted)] hover:bg-amber-50"
+                    ? "bg-[var(--brand)] text-white shadow-sm"
+                    : "text-[var(--muted)] hover:bg-slate-50"
                 }`}
               >
                 {item.label}

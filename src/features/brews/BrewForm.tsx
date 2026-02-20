@@ -142,7 +142,7 @@ export const BrewForm = ({ title, bags, coffeeById, baskets, value, settings, on
         </div>
       </div>
 
-      <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm font-medium text-amber-900">
+      <div className="rounded-xl border border-blue-200 bg-blue-50 p-3 text-sm font-medium text-blue-900">
         Ratio: {ratio ? `1:${ratio}` : "Add dose and yield"}
       </div>
 
@@ -197,7 +197,7 @@ export const BrewForm = ({ title, bags, coffeeById, baskets, value, settings, on
             ) : null}
 
             {hasField("puckPrep") ? (
-              <div className="rounded-xl border border-[var(--line)] bg-amber-50/40 p-3">
+              <div className="rounded-xl border border-[var(--line)] bg-slate-50 p-3">
                 <p className="mb-2 text-sm font-semibold text-[var(--muted)]">Puck Prep Tools</p>
                 <div className="flex flex-wrap gap-2">
                   {["wdt", "puckScreen", "distributor"].map((key) => {
@@ -209,7 +209,7 @@ export const BrewForm = ({ title, bags, coffeeById, baskets, value, settings, on
                         type="button"
                         onClick={() => toggleChip(key as "wdt" | "puckScreen" | "distributor")}
                         className={`min-h-11 rounded-full border px-4 text-sm font-semibold transition ${
-                          active ? "border-[var(--brand)] bg-[var(--brand)] text-amber-50" : "border-[var(--line)] bg-[var(--panel)] text-[var(--ink)]"
+                          active ? "border-[var(--brand)] bg-[var(--brand)] text-white" : "border-[var(--line)] bg-[var(--panel)] text-[var(--ink)]"
                         }`}
                       >
                         {label}
