@@ -3,7 +3,6 @@ export type BrewFieldKey =
   | "preinfusion"
   | "shotTimeMode"
   | "basket"
-  | "puckPrep"
   | "temp"
   | "pressure"
   | "tags"
@@ -16,5 +15,5 @@ export interface BrewFormSettings {
 
 export const defaultBrewFormSettings: BrewFormSettings = {
   showAdvancedByDefault: false,
-  visibleFields: ["drinkType", "preinfusion", "shotTimeMode", "basket", "puckPrep", "notes"],
+  visibleFields: ["drinkType", "preinfusion", "shotTimeMode", "basket", "notes"],
 };

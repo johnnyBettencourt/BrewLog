@@ -12,7 +12,6 @@ const optionalFields: Array<{ key: BrewFieldKey; label: string; help: string }> 
   { key: "preinfusion", label: "Preinfusion time", help: "Capture puck saturation timing." },
   { key: "shotTimeMode", label: "Shot time mode", help: "Choose include/exclude preinfusion." },
   { key: "basket", label: "Basket fields", help: "Basket profile and optional note." },
-  { key: "puckPrep", label: "Puck prep tools", help: "WDT, screen, distributor toggles." },
   { key: "temp", label: "Brew temp", help: "Optional machine tracking." },
   { key: "pressure", label: "Brew pressure", help: "Optional pressure tracking." },
   { key: "tags", label: "Tags", help: "Flexible categorization." },
@@ -94,7 +93,7 @@ export const SettingsPage = () => {
           <p className="text-xs text-[var(--muted)]">{visibleCount} optional fields enabled</p>
         </div>
         <p className="mb-3 rounded-xl border border-[var(--line)] bg-[var(--panel-muted)] px-3 py-2 text-xs text-[var(--muted)]">
-          Grind setting is always shown in the main form for quicker dial-in logging.
+          Grind setting and puck prep tools are always shown in the main form for faster logging.
         </p>
 
         <div className="space-y-2">

@@ -199,32 +199,30 @@ export const BrewForm = ({
           </div>
         ) : null}
 
-        {hasField("puckPrep") ? (
-          <div className="rounded-xl border border-[var(--line)] bg-[var(--panel-muted)] p-3">
-            <p className="mb-2 text-sm font-semibold text-[var(--muted)]">Puck Prep Tools</p>
-            {puckPrepTools.length === 0 ? (
-              <p className="text-xs text-[var(--muted)]">Add tools in Settings to enable quick puck prep logging.</p>
-            ) : (
-              <div className="flex flex-wrap gap-2">
-                {puckPrepTools.map((tool) => {
-                  const active = value.selectedPuckPrepToolIds.includes(tool.id);
-                  return (
-                    <button
-                      key={tool.id}
-                      type="button"
-                      onClick={() => toggleToolChip(tool.id)}
-                      className={`min-h-11 rounded-full border px-4 text-sm font-semibold transition ${
-                        active ? "border-[var(--brand)] bg-[var(--brand)] text-white" : "border-[var(--line)] bg-[var(--panel)] text-[var(--ink)]"
-                      }`}
-                    >
-                      {tool.name}
-                    </button>
-                  );
-                })}
-              </div>
-            )}
-          </div>
-        ) : null}
+        <div className="rounded-xl border border-[var(--line)] bg-[var(--panel-muted)] p-3">
+          <p className="mb-2 text-sm font-semibold text-[var(--muted)]">Puck Prep Tools</p>
+          {puckPrepTools.length === 0 ? (
+            <p className="text-xs text-[var(--muted)]">Add tools in Settings to enable quick puck prep logging.</p>
+          ) : (
+            <div className="flex flex-wrap gap-2">
+              {puckPrepTools.map((tool) => {
+                const active = value.selectedPuckPrepToolIds.includes(tool.id);
+                return (
+                  <button
+                    key={tool.id}
+                    type="button"
+                    onClick={() => toggleToolChip(tool.id)}
+                    className={`min-h-11 rounded-full border px-4 text-sm font-semibold transition ${
+                      active ? "border-[var(--brand)] bg-[var(--brand)] text-white" : "border-[var(--line)] bg-[var(--panel)] text-[var(--ink)]"
+                    }`}
+                  >
+                    {tool.name}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
 
         {(hasField("temp") || hasField("pressure")) ? (
           <div className="grid grid-cols-2 gap-3">
